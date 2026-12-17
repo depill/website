@@ -3,12 +3,12 @@ title: "Fyrstu skref á iPad"
 description: "Prófaðu sýniverslunina og kynntu þér hvernig iPad er tengdur við afgreiðslukassa."
 date: 2026-10-05
 lang: is
-section: "Supergut POS"
+section: "Molla POS"
 order: 1
 comments: false
 ---
 
-Supergut POS er sérstakt iPad-forrit fyrir afgreiðslu í verslun. Það vinnur með sameiginlegu POS-kerfi og stjórnborði þar sem verslanir, afgreiðslukassar og starfsfólk eru skilgreind. Hér er farið yfir fyrstu skref í þróunarútgáfunni.
+Molla POS er sérstakt iPad-forrit fyrir afgreiðslu í verslun. Það vinnur með sameiginlegu POS-kerfi og stjórnborði þar sem verslanir, afgreiðslukassar og starfsfólk eru skilgreind. Hér er farið yfir fyrstu skref í þróunarútgáfunni.
 
 Leiðbeiningarnar miðast við að þú hafir þegar fengið prófunarútgáfu uppsetta. Opinber niðurhalstengill er ekki birtur hér enn. Hnappar eru nefndir eins og þeir birtast í núverandi ensku viðmóti.
 

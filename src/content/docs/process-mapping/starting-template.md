@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "A starting template"
 description: "A small set of questions for documenting a process before deciding what to change."
 date: 2026-09-16

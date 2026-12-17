@@ -6,15 +6,16 @@ const sections = [...new Set(docs.map((doc) => doc.data.section))];
 ---
 
 <Base
-  title="Documentation"
-  description="Working guides, process maps, and technical notes from the depill notebook."
+  lang="is"
+  title="Leiðbeiningar"
+  description="Leiðbeiningar fyrir Molla POS og Business Central."
 >
   <header class="page-heading">
-    <span class="eyebrow">The working notebook</span>
+    <span class="eyebrow">Supergut</span>
     <h1>
-      Documentation<span class="accent">.</span>
+      Leiðbeiningar<span class="accent">.</span>
     </h1>
-    <p>Space for the steps, examples, and details worth keeping.</p>
+    <p>Hér finnur þú aðstoð við uppsetningu, afgreiðslu og tengingar.</p>
   </header>
   {sections.map((section) => (
     <section class="docs-group">
@@ -31,7 +32,5 @@ const sections = [...new Set(docs.map((doc) => doc.data.section))];
         ))}
     </section>
   ))}
-  {!docs.length && (
-    <p class="empty-state">The notebook is open. Guides coming soon.</p>
-  )}
+  {!docs.length && <p class="empty-state">Leiðbeiningar eru væntanlegar.</p>}
 </Base>

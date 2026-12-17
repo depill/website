@@ -1,8 +1,8 @@
 export const site = {
-  name: "depill",
-  url: "https://depill.is",
+  name: "Supergut",
+  url: "https://supergut.is",
   description:
-    "Side missions in AI and software, and business processes shared openly. A notebook by David Fannar Gunnarsson, published by Supergut ehf.",
+    "Supergut ehf. þróar viðbætur fyrir Microsoft Dynamics 365 Business Central, iOS-forrit og gervigreindartengingar fyrir íslensk fyrirtæki.",
   author: "David Fannar Gunnarsson",
   company: "Supergut ehf",
   registration: "430524-2160",

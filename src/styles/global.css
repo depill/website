@@ -1,9 +1,9 @@
 :root {
   --mint: #78ebc2;
-  --ink: #10201b;
+  --ink: #0c2928;
   --sand: #f7f7f2;
   --white: #ffffff;
-  --purple: #49356b;
+  --purple: #087662;
   --muted: #6f7b77;
   --border: #e4e8e5;
   --mint-hover: #63ddb3;
@@ -12,12 +12,12 @@
   /* Accessible secondary copy on light surfaces; raw muted retained above. */
   --text-secondary: #59645f;
   --line: var(--border);
-  --paper: var(--sand);
+  --paper: white;
   --soft: var(--mint-soft);
   --accent: var(--purple);
   --link: var(--purple);
   font-family:
-    Inter,
+    "DM Sans",
     -apple-system,
     BlinkMacSystemFont,
     "Segoe UI",
@@ -351,6 +351,7 @@ nav a[aria-current="page"]:hover {
   max-width: 780px;
 }
 .page-heading h1 {
+  overflow-wrap: anywhere;
   margin: 12px 0 17px;
 }
 .page-heading p {
@@ -418,7 +419,7 @@ nav a[aria-current="page"]:hover {
 .prose li + li {
   margin-top: 0.35rem;
 }
-.prose a {
+.prose a:not(.action) {
   color: var(--link);
 }
 .prose blockquote {
@@ -780,4 +781,108 @@ nav a[aria-current="page"]:hover {
   .article-header h1 {
     font-size: 28pt;
   }
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url(/fonts/dm-sans-latin.woff2) format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+.wrap {
+  width: min(86%, 1250px);
+  margin-inline: auto;
+}
+.mast,
+.brand,
+.action {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+.mast {
+  justify-content: space-between;
+  min-height: 88px;
+}
+.brand {
+  gap: 10px;
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: -0.065em;
+}
+.mast nav a {
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 8px 16px;
+}
+.action {
+  width: fit-content;
+  gap: 18px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: white;
+  padding: 11px 23px;
+  font-size: 0.96rem;
+  font-weight: 600;
+}
+.action span {
+  font: 1.25rem/1 Arial;
+}
+.action:hover {
+  background: #14584c;
+  color: white;
+}
+.site-footer {
+  font-size: 0.92rem;
+}
+@media (max-width: 850px) {
+  .mast {
+    flex-wrap: wrap;
+    padding: 16px 0 9px;
+    gap: 8px;
+  }
+  .mast nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    padding: 0;
+  }
+  .mast nav a {
+    padding: 6px 0;
+    font-size: 0.92rem;
+  }
+  .brand {
+    font-size: 1.45rem;
+    gap: 7px;
+  }
+  .brand img {
+    width: 32px;
+    height: 32px;
+  }
+  .mast .action {
+    padding: 9px 14px;
+    gap: 7px;
+    font-size: 0.83rem;
+  }
+  .wrap {
+    width: 90%;
+  }
+}
+@media (max-width: 370px) {
+  .mast .action span {
+    display: none;
+  }
+  .brand {
+    font-size: 1.2rem;
+  }
+}
+main.site-shell > .prose {
+  max-width: 720px;
+}
+.site-shell > .page-heading {
+  padding-bottom: 12px;
+}
+.mast:has(+ .site-shell) {
+  border-bottom: 1px solid var(--line);
 }

@@ -3,12 +3,12 @@ title: "Tenging við Business Central"
 description: "Hvernig vörur, verð og viðskiptavinir berast í POS og hvernig sala skilar sér til bókhalds."
 date: 2026-10-05
 lang: is
-section: "Supergut POS"
+section: "Molla POS"
 order: 2
 comments: false
 ---
 
-Supergut POS tengist Microsoft Dynamics 365 Business Central til að sækja rekstrargögn og skila sölu til bókunar. Tengingin notar staðlaða vefþjónustu Microsoft þar sem hún hentar og sérstaka SG POS-viðbót fyrir gögn og vinnslu sem afgreiðslukerfið þarf.
+Molla POS tengist Microsoft Dynamics 365 Business Central til að sækja rekstrargögn og skila sölu til bókunar. Tengingin notar staðlaða vefþjónustu Microsoft þar sem hún hentar og sérstaka SG POS-viðbót fyrir gögn og vinnslu sem afgreiðslukerfið þarf.
 
 Tengingin er komin í kóðann og hefur verið prófuð að hluta í staðbundnu þróunarumhverfi. Uppsetning og bókun í BC-prófunarumhverfi eru enn nauðsynleg áður en hægt er að staðfesta hana fyrir daglegan rekstur.
 

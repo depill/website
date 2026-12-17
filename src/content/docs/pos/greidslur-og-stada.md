@@ -4,16 +4,16 @@ description: "Munurinn á hermdum greiðslum, tengdum prófunum og lausn sem er 
 date: 2026-10-05
 updated: 2026-10-14
 lang: is
-section: "Supergut POS"
+section: "Molla POS"
 order: 3
 comments: false
 ---
 
-Supergut POS er í þróun. Þessi síða lýsir umfangi fyrstu kynningarinnar út frá útgáfugögnum yfirförnum 14. október 2026. Hún staðfestir ekki framleiðsluuppsetningu eða samþykki frá Apple eða greiðsluþjónustu.
+Molla POS er í þróun. Þessi síða lýsir umfangi fyrstu kynningarinnar út frá útgáfugögnum yfirförnum 14. október 2026. Hún staðfestir ekki framleiðsluuppsetningu eða samþykki frá Apple eða greiðsluþjónustu.
 
 ## Ókeypis lausn, þróuð með aðstoð gervigreindar
 
-Supergut POS er ókeypis. Ég þróa kerfið fyrir fyrirtæki sem tengist mér og vil leyfa öðrum að nýta lausnina líka. Verkefnið er unnið með aðstoð gervigreindar, sem hjálpar mér við þróun og útfærslu hugmynda.
+Molla POS er ókeypis. Ég þróa kerfið fyrir fyrirtæki sem tengist mér og vil leyfa öðrum að nýta lausnina líka. Verkefnið er unnið með aðstoð gervigreindar, sem hjálpar mér við þróun og útfærslu hugmynda.
 
 ## Studdar greiðslutengingar
 
