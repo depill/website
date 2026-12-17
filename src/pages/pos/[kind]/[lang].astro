@@ -1,4 +1,5 @@
 ---
+import { site, mollaPricing } from "../../../site";
 import Base from "../../../layouts/Base.astro";
 
 export function getStaticPaths() {
@@ -179,7 +180,7 @@ const description = privacy
             <p>
               Söluaðilinn þarf að velja varðveislu sem samræmist tilgangi
               vinnslunnar og lagaskyldum hans. Hafðu samband við
-              depill@depill.is vegna beiðni um eyðingu, breytingu á varðveislu
+              <a href={`mailto:${site.email}`}>{site.email}</a> vegna beiðni um eyðingu, breytingu á varðveislu
               eða upplýsinga um umfang eyðingar, þar á meðal öryggisafrit.
               Fjarlæging forritsins af iPad eyðir ekki gögnum í bakendanum.
             </p>
@@ -206,7 +207,7 @@ const description = privacy
             </p>
             <p>
               Hafðu samband við{" "}
-              <a href="mailto:depill@depill.is">depill@depill.is</a>. Vegna
+              <a href={`mailto:${site.email}`}>{site.email}</a>. Vegna
               kaupa eða viðskiptavinaskrár skaltu fyrst hafa samband við
               viðkomandi söluaðila; við getum aðstoðað við að beina erindinu
               rétt. Við kunnum að þurfa að staðfesta auðkenni þitt og heimild
@@ -346,7 +347,7 @@ const description = privacy
             </p>
             <p>
               The merchant must choose retention appropriate to the purpose of
-              processing and its legal obligations. Contact depill@depill.is to
+              processing and its legal obligations. Contact <a href={`mailto:${site.email}`}>{site.email}</a> to
               request deletion, change retention or obtain details of the scope
               of deletion, including backups. Removing the app from an iPad does
               not delete backend records.
@@ -373,7 +374,7 @@ const description = privacy
               without affecting the lawfulness of earlier processing.
             </p>
             <p>
-              Contact <a href="mailto:depill@depill.is">depill@depill.is</a>.
+              Contact <a href={`mailto:${site.email}`}>{site.email}</a>.
               For a purchase or customer record, contact the relevant merchant
               first; we can help direct your request. We may need to verify your
               identity and authority to request an action. You can complain to
@@ -396,7 +397,7 @@ const description = privacy
           <h2>Hvernig getum við aðstoðað?</h2>
           <p>
             Sendu tölvupóst á{" "}
-            <a href="mailto:depill@depill.is">depill@depill.is</a> eða hringdu í{" "}
+            <a href={`mailto:${site.email}`}>{site.email}</a> eða hringdu í{" "}
             <a href="tel:+3548229923">+354 822 9923</a> vegna uppsetningar,
             tengingar tækis, sölu, endurgreiðslna eða kvittana.
           </p>
@@ -439,13 +440,12 @@ const description = privacy
           </p>
           <h2>Ókeypis forrit</h2>
           <p>
-            Ókeypis er að sækja forritið. Greiðslumiðlun og tengd þjónusta
-            þriðju aðila geta krafist sérstakra samninga og gjalda.
+            {mollaPricing.is}
           </p>
           <h2 id="data-requests">Persónuvernd og eyðing gagna</h2>
           <p>
             Sendu beiðnir um persónuupplýsingar, varðveislu eða eyðingu gagna á{" "}
-            <a href="mailto:depill@depill.is">depill@depill.is</a>. Sjá{" "}
+            <a href={`mailto:${site.email}`}>{site.email}</a>. Sjá{" "}
             <a href="/pos/privacy/is/">persónuverndarstefnu Molla POS</a>.
           </p>
           <p>
@@ -465,7 +465,7 @@ const description = privacy
           </p>
           <h2>How can we help?</h2>
           <p>
-            Email <a href="mailto:depill@depill.is">depill@depill.is</a> or call{" "}
+            Email <a href={`mailto:${site.email}`}>{site.email}</a> or call{" "}
             <a href="tel:+3548229923">+354 822 9923</a> for help with setup,
             device pairing, sales, refunds or receipts.
           </p>
@@ -509,13 +509,12 @@ const description = privacy
           </p>
           <h2>Free app</h2>
           <p>
-            The app is free to download. Payment processing and connected
-            third-party services may require separate agreements and fees.
+            {mollaPricing.en}
           </p>
           <h2 id="data-requests">Privacy and data deletion</h2>
           <p>
             Send requests about personal information, retention or data deletion
-            to <a href="mailto:depill@depill.is">depill@depill.is</a>. See the{" "}
+            to <a href={`mailto:${site.email}`}>{site.email}</a>. See the{" "}
             <a href="/pos/privacy/en/">Molla POS privacy notice</a>.
           </p>
           <p>
@@ -534,7 +533,7 @@ const description = privacy
         <br />
         Laxalind 19, 201 Kópavogur, {is ? "Ísland" : "Iceland"}
         <br />
-        <a href="mailto:depill@depill.is">depill@depill.is</a>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
         <br />
         <a href="tel:+3548229923">+354 822 9923</a>
       </address>

@@ -1,0 +1,614 @@
+---
+import Base from "../layouts/Base.astro";
+import { site, mollaPricing } from "../site";
+interface Props {
+  lang: "is" | "en";
+}
+const { lang } = Astro.props;
+const is = lang === "is";
+const t = (icelandic: string, english: string) => (is ? icelandic : english);
+const steps = [
+  {
+    image: "register",
+    title: t("Finndu vöruna", "Find an item"),
+    text: t(
+      "Skannaðu strikamerkið eða leitaðu eftir heiti eða vörunúmeri. Á iPad sérðu vörurnar og körfuna hlið við hlið.",
+      "Scan a barcode or search by name or SKU. On iPad the catalogue and basket sit side by side.",
+    ),
+    alt: t("Vörulisti og karfa á iPhone", "Product list and basket on iPhone"),
+  },
+  {
+    image: "saved-sales",
+    title: t("Geymdu söluna", "Save a sale"),
+    text: t(
+      "Þarf viðskiptavinurinn að sækja eina vöru í viðbót? Geymdu körfuna, afgreiddu næsta mann og haltu svo áfram þar sem frá var horfið.",
+      "Customer needs one more item? Save the basket, serve the next person and pick up where you left off.",
+    ),
+    alt: t("Listi yfir geymdar sölur", "Saved sales list"),
+  },
+  {
+    image: "terminal",
+    title: t("Taktu við greiðslu", "Take payment"),
+    text: t(
+      "Veldu greiðslumáta á kassanum. Sendu upphæðina í Teya-posann, veldu Netgíró eða skráðu staðgreiðslu í reiðufé.",
+      "Choose a payment method at the till. Send the amount to a Teya terminal, select Netgíró or record cash.",
+    ),
+    alt: t("Greiðslumátar í prufuverslun", "Demo payment methods"),
+  },
+];
+const faq = [
+  [
+    t("Hvað kostar Molla POS?", "What does Molla POS cost?"),
+    mollaPricing[lang],
+  ],
+  [
+    t("Hvaða tæki get ég notað?", "Which devices can I use?"),
+    t(
+      "Við þróum Molla POS fyrir iPad og iPhone. Android-útgáfa er á áætlun á fyrsta ársfjórðungi 2027.",
+      "We’re building for iPad and iPhone. Android is planned for Q1 2027.",
+    ),
+  ],
+  [
+    t("Get ég prófað án greiðsluposa?", "Can I try it without a terminal?"),
+    t(
+      "Ef þú ert með prufuútgáfuna skaltu velja „Try demo“. Þú getur prófað afgreiðslu án aðgangs eða greiðsluposa. Engir peningar færast og engin sala er bókuð í Business Central.",
+      "With a test build installed, choose “Try demo” to explore without an account or terminal. Payments are simulated and sales are never posted to Business Central.",
+    ),
+  ],
+  [
+    t("Hvað þarf til að tengja verslun?", "What does a connected shop need?"),
+    t(
+      "Þegar verslunin hefur verið sett upp í Molla POS þarf tengikóða fyrir tækið og aðgang fyrir starfsfólk. Prófa þarf greiðslur og bókun í umhverfi verslunarinnar áður en sala hefst.",
+      "Once your shop is set up in Molla POS, you’ll need a pairing code and cashier access. Test payments and posting in your own environment before taking live sales.",
+    ),
+  ],
+];
+---
+
+<Base
+  lang={lang}
+  title={t(
+    "Molla POS — Kassakerfi fyrir iPad og iPhone",
+    "Molla POS — Point of sale for iPad and iPhone",
+  )}
+  description={t(
+    "Ókeypis kassakerfi í þróun fyrir smásölu og heildsölu með tengingum við Teya, Netgíró og Business Central.",
+    "A free point of sale in development for retail and wholesale, with Teya, Netgíró and Business Central integrations.",
+  )}
+>
+  <div class="molla">
+    <div class="sub">
+      <strong>
+        <img width="34" height="34" src="/icons/brand/molla-icon.svg" alt="" />
+        Molla POS
+      </strong>
+      <a
+        href={is ? "/pos/en/" : "/pos/"}
+        hreflang={is ? "en" : "is"}
+        lang={is ? "en" : "is"}
+      >
+        {is ? "English" : "Íslenska"}
+      </a>
+    </div>
+    <section class="pitch">
+      <div>
+        <span class="tag">
+          {t("Ókeypis · Í þróun", "Free · In development")}
+        </span>
+        <h1>
+          {t("Kassinn þinn á iPad og iPhone.", "Your till on iPad and iPhone.")}
+        </h1>
+        <p>
+          {t(
+            "Afgreiddu við kassann eða við vöruna í hillunni. Molla POS tengir vörur og verð úr Business Central við greiðslur með Teya og Netgíró.",
+            "Serve customers at the counter or on the shop floor. Molla POS connects Business Central products and prices with Teya and Netgíró payments.",
+          )}
+        </p>
+        <a class="action" href="#demo">
+          {t("Skoða afgreiðsluna", "Explore the till")}{" "}
+          <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+      <figure>
+        <div class="devices">
+          <img
+            class="tablet"
+            src="/images/pos/ipad-open.webp"
+            width="1450"
+            height="1008"
+            alt={t(
+              "Vörur og opin karfa á iPad",
+              "Catalogue and open basket on iPad",
+            )}
+          />
+          <img
+            class="phone"
+            src="/images/pos/register.webp"
+            width="660"
+            height="1428"
+            alt={steps[0].alt}
+          />
+        </div>
+        <figcaption>
+          {t("Sýningarútgáfa með sýnigögnum", "Demo version with sample data")}
+        </figcaption>
+      </figure>
+    </section>
+    <section class="audience">
+      <h2>
+        {t("Fyrir smásölu og heildsölu", "Built for retail and wholesale")}
+      </h2>
+      <p>
+        {t(
+          "Í verslun geturðu skannað vöruna þar sem viðskiptavinurinn stendur. Í heildsölu geturðu valið viðskiptavin, breytt magni og geymt söluna á meðan pöntunin tekur á sig mynd.",
+          "In retail, scan an item right where the customer is standing. In wholesale, select a customer, adjust quantities and save the sale while the order takes shape.",
+        )}
+      </p>
+    </section>
+    <section id="demo">
+      <div class="picker">
+        <h2>{t("Svona fer salan fram", "A sale, step by step")}</h2>
+        <div role="group" aria-label={t("Veldu skjámynd", "Choose a screen")}>
+          {steps.map((step, i) => (
+            <button
+              type="button"
+              aria-controls="screen"
+              aria-pressed={i === 0 ? "true" : "false"}
+            >
+              <span>0{i + 1}</span>
+              {step.title}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div id="screen" aria-live="polite">
+        {steps.map((step, i) => (
+          <div hidden={i !== 0}>
+            <img
+              class="phone"
+              src={`/images/pos/${step.image}.webp`}
+              width="660"
+              height="1428"
+              alt={step.alt}
+            />
+            <p>{step.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+    <section class="links">
+      <article>
+        <h2>Teya &amp; Netgíró</h2>
+        <p>
+          {t(
+            "Við tengjum Molla POS beint við Teya og engar tengingar við aðra færsluhirða eru á áætlun. Til að taka við kortum þarf samning við Teya og samhæfan greiðsluposa.",
+            "Teya is the only card acquirer we plan to support. Card payments require a Teya agreement and a compatible terminal.",
+          )}
+        </p>
+        <p>
+          {t(
+            "Netgíró er sérstakur greiðslumáti sem verslunin getur virkjað. Viðskiptavinurinn staðfestir greiðsluna í Netgíró.",
+            "Netgíró is a separate payment option your shop can enable. The customer confirms the payment in Netgíró.",
+          )}
+        </p>
+        <a href="/docs/pos/greidslur-og-stada/">
+          {t("Greiðslur og prófanir", "Payment testing (Icelandic)")} →
+        </a>
+      </article>
+      <article>
+        <h2>Business Central</h2>
+        <p>
+          {t(
+            "Breyttu verði á einum stað. Kassinn sækir vörur, verð og viðskiptavini úr Business Central við samstillingu.",
+            "Change a price in one place. The till syncs products, prices and customers from Business Central.",
+          )}
+        </p>
+        <p>
+          {t(
+            "Þú getur haldið áfram að afgreiða þótt samband við Business Central rofni. Sölur bíða í röð eftir bókun þar til samband næst aftur. Kassinn þarf áfram samband við Molla POS og þá greiðsluþjónustu sem þú notar.",
+            "You can keep selling if Business Central goes offline. Sales queue for posting until it reconnects. The till still needs a connection to Molla POS and any payment service you use.",
+          )}
+        </p>
+        <a href="/docs/pos/business-central/">
+          {t("Samstilling og bókun", "Sync and posting (Icelandic)")} →
+        </a>
+      </article>
+    </section>
+    <section class="audience roadmap">
+      <div>
+        <span class="tag">{t("Væntanlegt", "Coming up")}</span>
+        <h2>{t("Sölutilboð og sölupantanir", "Sales quotes and orders")}</h2>
+      </div>
+      <p>
+        {t(
+          "Viðskiptavinur vill fá verð í 30 stóla áður en hann ákveður sig. Í væntanlegri útgáfu geturðu gert honum tilboð beint í Molla POS. Ef hann er tilbúinn að panta geturðu líka stofnað sölupöntun í sama forriti.",
+          "A customer wants a price for 30 chairs before deciding. In an upcoming release, you’ll be able to create a quote right in Molla POS. If they’re ready to order, you’ll also be able to create a sales order in the same app.",
+        )}
+      </p>
+    </section>
+    <section class="faq">
+      <div>
+        <h2>{t("Algengar spurningar", "Common questions")}</h2>
+        <p>{t("Viltu prófa Molla POS?", "Interested in trying Molla POS?")}</p>
+        <a href={`mailto:${site.email}?subject=Molla%20POS`}>{site.email} ↗</a>
+      </div>
+      <div>
+        {faq.map(([q, a]) => (
+          <details>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+        <details>
+          <summary>
+            {t(
+              "Get ég tengt Molla POS við DK, Payday eða annað fjárhagskerfi?",
+              "Can I connect Molla POS to DK, Payday or another accounting system?",
+            )}
+          </summary>
+          <p>
+            {t(
+              "Enn sem komið er tengist Molla POS aðeins Business Central. Til að við getum tengt Molla POS við annað fjárhagskerfi þarf það að bjóða upp á forritaskil (API).",
+              "Molla POS currently connects only to Business Central. To connect another accounting system, we need it to provide an API.",
+            )}
+          </p>
+          <p>
+            {t("Sendu okkur póst á", "Email us at")}{" "}
+            <a href={`mailto:${site.email}`}>{site.email}</a>{" "}
+            {t(
+              "og segðu okkur hvaða kerfi þú notar. Við biðjum þig þá um upplýsingar um tengiskilyrði kerfisins og sjáum um að tengja kerfin saman.",
+              "and tell us which system you use. We’ll ask you for its connection requirements and handle the integration.",
+            )}
+          </p>
+        </details>
+        <details>
+          <summary>
+            {t(
+              "Hentar kerfið veitingastöðum?",
+              "Is Molla POS suitable for restaurants?",
+            )}
+          </summary>
+          <p>
+            {t(
+              "Molla POS getur hentað sjoppum og öðrum stöðum þar sem viðskiptavinir fá vöruna afhenta strax við kaup. Kerfið er ekki með eldhússkjá (KDS) eða virkni til að halda utan um matarpantanir og undirbúning þeirra.",
+              "Molla POS can work well for kiosks and other businesses where customers receive their purchase on the spot. It doesn’t include a kitchen display system (KDS) or tools for managing food orders and preparation.",
+            )}
+          </p>
+          <p>
+            {t(
+              "Ef þú rekur veitingastað á Íslandi mælum við með að þú skoðir",
+              "If you run a restaurant in Iceland, we recommend exploring",
+            )}{" "}
+            <a href="https://upsell.is/">Upsell</a>,{" "}
+            <a href="https://noona.app/hq/is-is/kassakerfi">Noona</a>{" "}
+            {t("og", "and")} <a href="https://www.dineout.is/about">Dineout</a>.
+          </p>
+        </details>
+      </div>
+    </section>
+    <div class="help">
+      <a href="/docs/pos/fyrstu-skref/">
+        {t("Fyrstu skref á iPad", "iPad guide (Icelandic)")}
+      </a>
+      <a href={`/pos/support/${lang}/`}>{t("Aðstoð", "Support")}</a>
+      <a href={`/pos/privacy/${lang}/`}>{t("Persónuvernd", "Privacy")}</a>
+    </div>
+  </div>
+</Base>
+<script>
+  const screens = document.querySelectorAll<HTMLElement>("#screen > div");
+  const buttons =
+    document.querySelectorAll<HTMLButtonElement>(".picker button");
+  buttons.forEach((button, i) =>
+    button.addEventListener("click", () => {
+      screens.forEach((screen, j) => (screen.hidden = i !== j));
+      buttons.forEach((item, j) =>
+        item.setAttribute("aria-pressed", String(i === j)),
+      );
+    }),
+  );
+</script>
+<style>
+  .molla {
+    --sage: #e9efe5;
+    --leaf: #325340;
+    font-size: 1.08rem;
+  }
+  .sub,
+  .sub strong,
+  .help {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .sub {
+    justify-content: space-between;
+    padding: 25px 0;
+  }
+  .sub strong {
+    font-size: 1.4rem;
+    letter-spacing: -0.05em;
+  }
+  a:not(.action) {
+    color: var(--leaf);
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  .pitch,
+  .audience,
+  .links,
+  .faq {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5%;
+  }
+  .pitch {
+    align-items: center;
+    background: var(--sage);
+    border-radius: 28px;
+    padding: 6% 4.5%;
+    grid-template-columns: 44% 51%;
+  }
+  .tag {
+    color: var(--leaf);
+    font-weight: 600;
+    font-size: 0.91rem;
+  }
+  h1 {
+    font-size: clamp(2.6rem, 4.5vw, 3.85rem);
+    letter-spacing: -0.06em;
+    line-height: 1.04;
+    margin: 17px 0 22px;
+    text-wrap: balance;
+  }
+  h2 {
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    letter-spacing: -0.05em;
+    text-wrap: balance;
+  }
+  p {
+    line-height: 1.55;
+    color: #374c43;
+    text-wrap: pretty;
+  }
+  .action {
+    margin-top: 28px;
+  }
+  figure {
+    margin: 0;
+    min-width: 0;
+  }
+  .devices {
+    position: relative;
+    padding: 0 0 6% 8%;
+  }
+  .tablet,
+  .phone {
+    display: block;
+    height: auto;
+    border: clamp(5px, 0.85vw, 11px) solid #19201f;
+    box-shadow:
+      0 1px 0 2px #848a87,
+      0 16px 30px #1d322833;
+    border-radius: 6% / 8%;
+  }
+  .tablet {
+    width: 100%;
+  }
+  .phone {
+    width: 30%;
+    border-width: 5px;
+    border-radius: 17% / 8%;
+  }
+  .devices .phone {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+  }
+  figcaption {
+    text-align: center;
+    color: #46594f;
+    font-size: 0.82rem;
+    margin-top: 22px;
+  }
+  .audience,
+  .faq {
+    padding: 7% 2%;
+    grid-template-columns: 40% 55%;
+  }
+  .roadmap {
+    border-bottom: 1px solid var(--line);
+  }
+  .roadmap h2 {
+    margin-top: 10px;
+  }
+  #demo {
+    display: grid;
+    grid-template-columns: 36% 1fr;
+    gap: 5%;
+    align-items: center;
+    background: #102d28;
+    color: white;
+    border-radius: 26px;
+    padding: 4% 5%;
+  }
+  .picker h2 {
+    margin-bottom: 30px;
+  }
+  button {
+    font: inherit;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: transparent;
+    color: white;
+    width: 100%;
+    border: none;
+    font-weight: 600;
+    border-radius: 12px;
+    padding: 16px;
+    cursor: pointer;
+    text-align: left;
+  }
+  button span {
+    font-size: 0.85rem;
+    font-weight: 400;
+  }
+  button:hover {
+    background: #ffffff1a;
+  }
+  button[aria-pressed="true"] {
+    background: var(--mint);
+    color: var(--ink);
+  }
+  button:focus-visible {
+    outline-color: white;
+  }
+  #screen > div:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 8%;
+  }
+  #screen img {
+    width: 37%;
+  }
+  #screen p {
+    color: #eff9f4;
+    font-size: 1.15rem;
+  }
+  .links {
+    gap: 22px;
+    margin-top: 22px;
+  }
+  article {
+    background: #f3f6f0;
+    padding: 9%;
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+  }
+  article + article {
+    background: #edf4fa;
+  }
+  article h2 {
+    font-size: 2rem;
+  }
+  article a {
+    margin-top: auto;
+  }
+  .faq p {
+    margin-top: 16px;
+  }
+  details {
+    border-bottom: 1px solid var(--line);
+    padding: 18px 0;
+  }
+  details:first-child {
+    padding-top: 0;
+  }
+  summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: "+";
+  }
+  details[open] summary::after {
+    content: "−";
+  }
+  .help {
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    padding-top: 30px;
+    border-top: 1px solid var(--line);
+  }
+  @media (max-width: 900px) {
+    .pitch,
+    .audience,
+    .faq,
+    #demo {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .pitch {
+      padding: 7%;
+    }
+    figure {
+      width: min(100%, 500px);
+      margin: auto;
+    }
+    .audience,
+    .faq {
+      padding: 46px 2%;
+      gap: 20px;
+    }
+    #demo {
+      padding: 7%;
+    }
+    .picker h2 {
+      margin-bottom: 18px;
+    }
+    #screen img {
+      max-width: 185px;
+    }
+    .picker div {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    button {
+      font-size: 1rem;
+      width: auto;
+      padding: 10px 14px;
+    }
+    button span {
+      display: none;
+    }
+  }
+  @media (max-width: 680px) {
+    .links {
+      grid-template-columns: 1fr;
+    }
+    .molla {
+      font-size: 1rem;
+    }
+    h1 {
+      font-size: clamp(2rem, 8.6vw, 3rem);
+    }
+    #screen > div:not([hidden]) {
+      flex-direction: column;
+      gap: 22px;
+    }
+    #screen img {
+      width: 60%;
+    }
+    #screen p {
+      font-size: 1rem;
+    }
+    button {
+      width: 100%;
+    }
+    button span {
+      display: inline;
+    }
+    article {
+      padding: 26px;
+    }
+    article h2 {
+      font-size: 1.65rem;
+    }
+    .phone {
+      border-width: 3px;
+    }
+    figcaption {
+      font-size: 0.75rem;
+    }
+  }
+</style>
