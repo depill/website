@@ -1,69 +1,244 @@
 ---
 import Base from "../layouts/Base.astro";
-import EntryList from "../components/EntryList.astro";
-import { publishedWriting, publishedDocs, entryUrl } from "../lib/content";
-const entries = await publishedWriting();
-const docs = await publishedDocs();
+const products = [
+  {
+    name: "Molla POS",
+    icon: "molla",
+    href: "/pos/",
+    status: "Í þróun",
+    text: "Afgreiddu á iPad með vörum og verðum úr Business Central. Salan fer í biðröð til bókunar.",
+    detail: "Ókeypis afgreiðslukerfi",
+  },
+  {
+    name: "Glögg",
+    icon: "glogg",
+    href: "/glogg/",
+    status: "Væntanlegt",
+    text: "Með Glögg geturðu spurt á íslensku um sölu, birgðir og reikninga í Business Central.",
+    detail: "Ókeypis MCP-þjónn við útgáfu",
+  },
+  {
+    name: "Business Central",
+    icon: "bc",
+    href: "/business-central/",
+    status: "Viðbætur",
+    text: "Íslenskar viðbætur fyrir Microsoft Dynamics 365 Business Central sem tengja verslun og bókhald.",
+    detail: "Íslensk staðfærsla",
+  },
+];
 ---
 
-<Base>
-  <section class="hero">
-    <div class="eyebrow">
-      <span class="small-dot" aria-hidden="true"></span> AI · Business Central ·
-      Process mapping
-    </div>
-    <h1>
-      Notes from
-      <br />
-      the work<span class="accent">.</span>
-    </h1>
-    <div class="hero-bottom">
+<Base lang="is">
+  <section class="intro">
+    <div class="wrap">
+      <h1>
+        Hugbúnaður fyrir
+        <br />
+        íslenskan rekstur.
+      </h1>
       <p>
-        Side missions in AI and software, and a place to share how business
-        processes actually work.
+        Við hjá Supergut þróum íslenskar viðbætur fyrir Business Central,
+        iOS-forrit og tengingar við gervigreind.
       </p>
-      <div class="byline">
-        <strong>David Fannar Gunnarsson</strong>
-        <span>
-          Published by <a href="/about/">Supergut ehf</a>
-        </span>
-      </div>
-    </div>
-  </section>
-  <section class="writing-section" aria-labelledby="latest-heading">
-    <div class="section-heading">
-      <h2 id="latest-heading">Latest writing</h2>
-      <a href="/writing/">
-        All writing <span aria-hidden="true">↗</span>
+      <a class="action" href="#lausnir">
+        Skoða lausnir <span aria-hidden="true">↓</span>
       </a>
     </div>
-    {entries.length ? (
-      <EntryList entries={entries.slice(0, 5)} />
-    ) : (
-      <p class="empty-state">The notebook is open. First notes coming soon.</p>
-    )}
   </section>
-  <section class="notebook-section" aria-labelledby="notebook-heading">
-    <div>
-      <span class="eyebrow">The working notebook</span>
-      <h2 id="notebook-heading">Room for the details.</h2>
-      <p>
-        Longer guides, process maps, and the practical details that deserve more
-        than a blog post.
-      </p>
-      <a class="text-link" href="/docs/">
-        Explore documentation <span aria-hidden="true">↗</span>
-      </a>
-    </div>
-    <div class="notebook-links">
-      {docs.slice(0, 3).map((doc) => (
-        <a href={entryUrl(doc)}>
-          <span class="eyebrow">{doc.data.section}</span>
-          <strong>{doc.data.title}</strong>
-          <span aria-hidden="true">↗</span>
+  <section class="wrap solutions" id="lausnir">
+    <h2>Lausnir okkar</h2>
+    <div class="cards">
+      {products.map((product) => (
+        <a href={product.href}>
+          <div class="top">
+            <img
+              src={`/icons/brand/${product.icon}-icon.svg`}
+              width="56"
+              height="56"
+              alt=""
+            />
+            <span>{product.status}</span>
+          </div>
+          <h3>{product.name}</h3>
+          <p>{product.text}</p>
+          <div class="bottom">
+            {product.detail}
+            <span aria-hidden="true">→</span>
+          </div>
         </a>
       ))}
-      {!docs.length && <p>Documentation will grow alongside the work.</p>}
     </div>
   </section>
+  <section class="wrap more">
+    <div>
+      <h2>Hvað kostar að byrja?</h2>
+      <p>
+        Molla POS er ókeypis í þróun og Glögg verður alveg ókeypis við útgáfu.
+        Síðar ætlum við að bjóða valfrjálsa viðbótarþjónustu gegn gjaldi.
+      </p>
+    </div>
+    <a class="action" href="/about/#samband">
+      Hafa samband <span aria-hidden="true">↗</span>
+    </a>
+  </section>
 </Base>
+<style>
+  .intro {
+    background: #c9ede2 url(/images/esja.webp) center top / 100% 106%
+      no-repeat;
+    position: relative;
+  }
+  .intro .wrap {
+    padding: clamp(64px, 6.6vw, 110px) 0 clamp(96px, 10vw, 175px);
+  }
+  h1 {
+    font-size: clamp(3rem, 5.2vw, 5.1rem);
+    font-weight: 700;
+    letter-spacing: -0.065em;
+    line-height: 1.04;
+  }
+  .intro p {
+    max-width: min(37vw, 510px);
+    font-size: clamp(1.05rem, 1.46vw, 1.35rem);
+    line-height: 1.48;
+    letter-spacing: -0.015em;
+    margin: 24px 0 30px;
+    text-wrap: pretty;
+  }
+  .intro .action {
+    padding: 14px 26px;
+    font-size: 1.03rem;
+    gap: 24px;
+  }
+  .solutions {
+    padding-block: clamp(44px, 4.5vw, 76px);
+  }
+  h2 {
+    font-size: clamp(2rem, 3.2vw, 3rem);
+    letter-spacing: -0.055em;
+    font-weight: 700;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 32px;
+  }
+  .cards a {
+    display: flex;
+    flex-direction: column;
+    background: #f2f6ef;
+    border-radius: 21px;
+    padding: clamp(22px, 2.3vw, 38px);
+    text-decoration: none;
+    transition: transform 0.2s;
+  }
+  .cards a:nth-child(2) {
+    background: #e6f7f2;
+  }
+  .cards a:nth-child(3) {
+    background: #edf4fa;
+  }
+  .cards a:hover {
+    transform: translateY(-4px);
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px #0c292835;
+  }
+  .top,
+  .bottom,
+  .more {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .top span {
+    border: 1px solid #0c292830;
+    padding: 4px 13px;
+    border-radius: 40px;
+    font-size: 0.83rem;
+    font-weight: 600;
+  }
+  h3 {
+    font-size: clamp(1.55rem, 2.2vw, 2.2rem);
+    letter-spacing: -0.045em;
+    margin: 26px 0 12px;
+  }
+  .cards p,
+  .more p {
+    font-size: 1.06rem;
+    color: #435956;
+    line-height: 1.55;
+    margin-bottom: 26px;
+  }
+  .bottom {
+    margin-top: auto;
+    font-weight: 600;
+    font-size: 0.94rem;
+  }
+  .bottom span {
+    font-size: 1.55rem;
+  }
+  .more {
+    padding: 4% 5%;
+    background: var(--ink);
+    border-radius: 22px;
+    color: #fff;
+  }
+  .more p {
+    color: #e3f4ef;
+    max-width: 610px;
+    margin: 16px 0 0;
+  }
+  .more .action {
+    flex-shrink: 0;
+    background: var(--mint);
+    color: var(--ink);
+  }
+  .more .action:hover {
+    background: white;
+  }
+  @media (min-width: 1700px) {
+    .intro .wrap {
+      width: 86%;
+      max-width: none;
+      padding-block: 7vw 10vw;
+    }
+  }
+  @media (max-width: 1100px) {
+    .intro p {
+      max-width: 40vw;
+    }
+  }
+  @media (max-width: 900px) {
+    .cards {
+      grid-template-columns: 1fr;
+    }
+    .more {
+      align-items: start;
+      flex-direction: column;
+      padding: 30px;
+      gap: 24px;
+    }
+  }
+  @media (max-width: 850px) {
+    .intro {
+      background:
+        linear-gradient(#c9ede2, transparent 28%) bottom / 100% 55vw no-repeat,
+        url(/images/esja.webp) 97% bottom / auto 55vw no-repeat #c9ede2;
+    }
+    .intro .wrap {
+      padding: 45px 0 38vw;
+    }
+    .intro p {
+      max-width: 490px;
+      margin: 18px 0 22px;
+    }
+    h1 {
+      font-size: clamp(2rem, 10vw, 3.5rem);
+    }
+    .intro .action {
+      padding: 11px 20px;
+    }
+  }
+</style>

@@ -11,15 +11,15 @@ const privacy = Astro.params.kind === "privacy";
 const lang = is ? "is" : "en";
 const title = privacy
   ? is
-    ? "Persónuverndarstefna — Supergut POS"
-    : "Privacy notice — Supergut POS"
+    ? "Persónuverndarstefna — Molla POS"
+    : "Privacy notice — Molla POS"
   : is
-    ? "Aðstoð við Supergut POS"
-    : "Supergut POS support";
+    ? "Aðstoð við Molla POS"
+    : "Molla POS support";
 const description = privacy
   ? is
-    ? "Upplýsingar um vinnslu persónuupplýsinga, varðveislu og réttindi í Supergut POS."
-    : "How Supergut POS handles personal information, retention and your privacy rights."
+    ? "Upplýsingar um vinnslu persónuupplýsinga, varðveislu og réttindi í Molla POS."
+    : "How Molla POS handles personal information, retention and your privacy rights."
   : is
     ? "Hafðu samband við Supergut vegna uppsetningar, sölu, endurgreiðslna og kvittana."
     : "Contact Supergut for help with setup, sales, refunds and receipts.";
@@ -28,7 +28,7 @@ const description = privacy
 <Base title={title} description={description} lang={lang}>
   <article class="legal-page">
     <header class="page-heading">
-      <span class="eyebrow">Supergut POS</span>
+      <span class="eyebrow">Molla POS</span>
       <h1>{title}</h1>
       <p>{description}</p>
       <nav aria-label={is ? "Tungumál" : "Language"}>
@@ -58,13 +58,13 @@ const description = privacy
               <strong>Uppfært 14. október 2026.</strong>
             </p>
             <p>
-              Supergut POS er ókeypis afgreiðsluforrit frá Supergut ehf., kt.
+              Molla POS er ókeypis afgreiðsluforrit frá Supergut ehf., kt.
               430524-2160. Stefnan lýsir vinnslu persónuupplýsinga í tengslum
               við forritið og þjónustu okkar.
             </p>
             <h2>Ábyrgð á upplýsingum</h2>
             <p>
-              Söluaðilinn sem notar Supergut POS ber ábyrgð á viðskiptavina- og
+              Söluaðilinn sem notar Molla POS ber ábyrgð á viðskiptavina- og
               sölugögnum sínum og ákveður hvernig þau eru notuð í rekstri hans.
               Þegar Supergut hýsir og vinnur með þessi gögn fyrir söluaðilann
               fer vinnslan fram samkvæmt fyrirmælum hans. Supergut ber ábyrgð á
@@ -121,7 +121,7 @@ const description = privacy
             </p>
             <h2>Hýsing og þjónustuveitendur</h2>
             <p>
-              Bakendi Supergut POS er hýstur á sýndarþjóni (VPS) hjá Hetzner.
+              Bakendi Molla POS er hýstur á sýndarþjóni (VPS) hjá Hetzner.
               Upplýsingar fara til þeirra þjónustuveitenda sem þarf til að veita
               þá þjónustu sem er notuð, svo sem hýsingar, tölvupóstþjónustu
               fyrir kvittanir og tengdra bókhalds- og greiðslukerfa. Til dæmis
@@ -149,7 +149,7 @@ const description = privacy
               gildandi persónuverndarreglum.
             </p>
             <p>
-              Vefurinn depill.is er hýstur hjá Cloudflare. Við bætum ekki
+              Vefurinn supergut.is er hýstur hjá Cloudflare. Við bætum ekki
               auglýsinga- eða greiningarskriftum við þessar aðstoðar- og
               persónuverndarsíður. Hýsingar- og öryggisþjónusta getur unnið með
               tengiupplýsingar til að afhenda og verja vefinn. Þjónustuveitendur
@@ -225,14 +225,14 @@ const description = privacy
               <strong>Updated 14 October 2026.</strong>
             </p>
             <p>
-              Supergut POS is a free point-of-sale app provided by Supergut ehf,
+              Molla POS is a free point-of-sale app provided by Supergut ehf,
               Icelandic registration number 430524-2160. This notice describes
               the handling of personal information in connection with the app
               and our service.
             </p>
             <h2>Responsibility for your information</h2>
             <p>
-              The merchant using Supergut POS is responsible for its customer
+              The merchant using Molla POS is responsible for its customer
               and sales records and determines how they are used in its
               business. When Supergut hosts and processes those records for the
               merchant, it acts on the merchant’s instructions. Supergut is
@@ -290,7 +290,7 @@ const description = privacy
             </p>
             <h2>Hosting and service providers</h2>
             <p>
-              The Supergut POS backend is hosted on a Hetzner virtual private
+              The Molla POS backend is hosted on a Hetzner virtual private
               server (VPS). Information is shared with providers needed to
               deliver the features being used, such as hosting, email delivery
               for receipts, and connected accounting and payment services. For
@@ -318,7 +318,7 @@ const description = privacy
               protection rules.
             </p>
             <p>
-              The public depill.is website is hosted through Cloudflare. We do
+              The public supergut.is website is hosted through Cloudflare. We do
               not add advertising or analytics scripts to these support and
               privacy pages. Hosting and security services may process
               connection information to deliver and protect the website.
@@ -390,7 +390,7 @@ const description = privacy
       ) : is ? (
         <>
           <p>
-            Supergut POS er ókeypis afgreiðsluforrit fyrir iPad frá Supergut
+            Molla POS er ókeypis afgreiðsluforrit fyrir iPad frá Supergut
             ehf., kt. 430524-2160.
           </p>
           <h2>Hvernig getum við aðstoðað?</h2>
@@ -446,7 +446,7 @@ const description = privacy
           <p>
             Sendu beiðnir um persónuupplýsingar, varðveislu eða eyðingu gagna á{" "}
             <a href="mailto:depill@depill.is">depill@depill.is</a>. Sjá{" "}
-            <a href="/pos/privacy/is/">persónuverndarstefnu Supergut POS</a>.
+            <a href="/pos/privacy/is/">persónuverndarstefnu Molla POS</a>.
           </p>
           <p>
             Tilgreindu verslunina, samband þitt við hana og hvort þú óskir eftir
@@ -460,7 +460,7 @@ const description = privacy
       ) : (
         <>
           <p>
-            Supergut POS is a free point-of-sale app for iPad, provided by
+            Molla POS is a free point-of-sale app for iPad, provided by
             Supergut ehf, registration number 430524-2160.
           </p>
           <h2>How can we help?</h2>
@@ -516,7 +516,7 @@ const description = privacy
           <p>
             Send requests about personal information, retention or data deletion
             to <a href="mailto:depill@depill.is">depill@depill.is</a>. See the{" "}
-            <a href="/pos/privacy/en/">Supergut POS privacy notice</a>.
+            <a href="/pos/privacy/en/">Molla POS privacy notice</a>.
           </p>
           <p>
             Include the shop, your relationship to it and whether you are
@@ -540,15 +540,15 @@ const description = privacy
       </address>
       <p>
         <a href={is ? "/pos/" : "/pos/en/"}>
-          {is ? "Um Supergut POS" : "About Supergut POS"}
+          {is ? "Um Molla POS" : "About Molla POS"}
         </a>
       </p>
       <p>
         <a href={`/pos/${privacy ? "support" : "privacy"}/${lang}/`}>
           {privacy
             ? is
-              ? "Aðstoð við Supergut POS"
-              : "Supergut POS support"
+              ? "Aðstoð við Molla POS"
+              : "Molla POS support"
             : is
               ? "Persónuverndarstefna"
               : "Privacy notice"}

@@ -2,7 +2,7 @@ import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
-  site: "https://depill.is",
+  site: "https://supergut.is",
   output: "static",
   trailingSlash: "always",
   integrations: [sitemap()],
