@@ -5,6 +5,7 @@ export const site = {
     "Supergut ehf. þróar viðbætur fyrir Microsoft Dynamics 365 Business Central, iOS-forrit og gervigreindartengingar fyrir íslensk fyrirtæki.",
   author: "David Fannar Gunnarsson",
   company: "Supergut ehf",
+  email: "supergut@supergut.is",
   registration: "430524-2160",
 };
 
@@ -15,4 +16,9 @@ export const comments = {
   repoId: "",
   category: "",
   categoryId: "",
+};
+
+export const mollaPricing = {
+  is: "Molla POS er ókeypis og Supergut sér um hýsingu án aukakostnaðar. Leyfi fyrir Business Central og greiðsluþjónusta Teya eru ekki innifalin.",
+  en: "Molla POS is free, including hosting by Supergut. Business Central licences and Teya payment services are separate.",
 };
