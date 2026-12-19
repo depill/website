@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#582e72"/><text x="32" y="44" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="47" fill="#faf1ff">g</text><circle cx="51" cy="48" r="4" fill="#faf1ff"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 160 160" role="img" aria-labelledby="title">
+  <title id="title">Glögg — Raspberry app icon</title>
+  <rect width="160" height="160" rx="35" fill="#A90D59"/>
+  <circle cx="80" cy="94" r="34" fill="none" stroke="#FFFFFF" stroke-width="17"/>
+  <circle cx="62" cy="37" r="8" fill="#FFFFFF"/>
+  <path d="M86 38 Q95 27 104 35" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" fill="none"/>
+</svg>
