@@ -1,35 +1,248 @@
 ---
-import Base from "../layouts/Base.astro";
+import Glogg from "../layouts/Glogg.astro";
 ---
 
-<Base
-  lang="is"
-  title="Glögg — MCP fyrir Business Central"
-  description="Glögg tengir gervigreind við Business Central. Fyrsta útgáfan verður ókeypis."
->
-  <header class="page-heading">
-    <span class="eyebrow">glogg.is · Væntanlegt</span>
-    <h1>Glögg</h1>
-    <p>
-      Með Glögg verður hægt að spyrja gervigreind um gögnin í Business Central á
-      íslensku. Fyrsta útgáfan verður alveg ókeypis.
+<Glogg lang="is">
+  <section id="home">
+    <p class="notice">
+      Glögg er í þróun. Hér kynnum við framtíðarsýn okkar. Eiginleikar og verð
+      geta breyst.
     </p>
-  </header>
-  <div class="prose">
-    <h2>„Hvaða reikningar eru komnir fram yfir gjalddaga?“</h2>
+    <h1>
+      Þín gögn.
+      <br />
+      Þitt umhverfi.
+      <br />
+      Þinn hraði.
+    </h1>
     <p>
-      Þetta er dæmi um spurningu sem við viljum að þú getir spurt í samtali við
-      gervigreind. Hún gæti sótt opna reikninga úr Business Central og raðað
-      þeim eftir gjalddaga.
+      Öflug viðskiptagreind og gervigreind fyrir fyrirtæki af öllum stærðum.
     </p>
-    <h2>Hvernig virkar tengingin?</h2>
     <p>
-      Glögg verður MCP-þjónn. MCP (Model Context Protocol) er staðall sem gerir
-      gervigreindarforritum kleift að sækja gögn úr öðrum kerfum. Glögg sér um
-      samskiptin við Business Central.
+      Hvað varð um framlegðina í síðasta mánuði? Með Glögg geturðu rakið
+      breytinguna frá heildartölunni niður í einstakar vörur og sölureikninga.
+      Þú vinnur í þínu eigin umhverfi og við sjáum um reksturinn.
     </p>
-    <a class="action" href="/about/#samband">
-      Spyrja um Glögg ↗
-    </a>
-  </div>
-</Base>
+    <p>
+      <a class="cta" href="#example">
+        Sjá dæmi
+      </a>{" "}
+      <a class="cta" href="#contact">
+        Ræða við okkur
+      </a>
+    </p>
+  </section>
+  <section id="example">
+    <h2>Frá spurningu að skýringu</h2>
+    <blockquote>
+      „Salan jókst í síðasta mánuði. Af hverju lækkaði framlegðarhlutfallið?“
+    </blockquote>
+    <p>
+      Ímyndum okkur að þú rekir tvær verslanir. Í mánaðarskýrslunni sérðu að
+      framlegðarhlutfallið lækkaði úr 32% í 29%. Þú biður Glögg að bera
+      verslanirnar saman.
+    </p>
+    <h3>Önnur verslunin skýrir lækkunina</h3>
+    <p>
+      Í annarri versluninni stóð hlutfallið í stað. Í hinni jókst sala á vörum
+      með lága framlegð. Þú opnar sundurliðunina í Excel og sérð hvaða vörur
+      vógu þyngst.
+    </p>
+    <h3>Hvað viltu fylgjast með næst?</h3>
+    <p>
+      Þú ákveður að fá sundurliðun eftir vöruflokkum með næstu mánaðarskýrslu.
+      Þegar þú sest niður með verslunarstjórunum eru tölurnar tilbúnar.
+    </p>
+  </section>
+  <section id="how">
+    <h2>Svona virkar Glögg</h2>
+    <h3>Tengdu Business Central</h3>
+    <p>
+      Við byrjum á Microsoft Dynamics 365 Business Central. Þú velur hvaða félög
+      og umhverfi þú tengir og hver má sjá gögnin. Síðar bætast við fleiri
+      viðskiptakerfi.
+    </p>
+    <h3>Veldu hvenær gögnin uppfærast</h3>
+    <p>
+      Glögg sækir gögnin samkvæmt áætlun og undirbýr þau fyrir greiningu í þínu
+      umhverfi. Þannig geturðu skoðað margra ára sögu án þess að Business
+      Central þurfi að reikna allt upp á nýtt í hvert sinn.
+    </p>
+    <h3>Haltu áfram að vinna</h3>
+    <p>
+      Síðasta skýrsla er aðgengileg meðan gögnin uppfærast. Þú sérð til hvaða
+      tíma tölurnar ná og hvenær Glögg sækir nýjustu stöðuna beint úr
+      viðskiptakerfinu.
+    </p>
+  </section>
+  <section id="reports">
+    <h2>Skýrslur og Excel</h2>
+    <h3>Haltu í vinnubókina sem þú þekkir</h3>
+    <p>
+      Þú hefur þegar lagt vinnu í mánaðaryfirlitið. Sæktu tölurnar úr Glögg
+      beint inn í Excel og uppfærðu þær án þess að flytja út skrá úr hverju
+      félagi fyrir sig.
+    </p>
+    <h3>Sjáðu heildina og skoðaðu einstök félög</h3>
+    <p>
+      Í vefviðmóti Glögg geturðu borið saman sölu, framlegð og birgðir milli
+      félaga. Veldu eitt félag til að skoða hvaða vörur binda mest fé á lager
+      eða hvaða viðskiptavinir hafa dregið úr kaupum síðasta hálfa árið.
+    </p>
+  </section>
+  <section id="ai">
+    <h2>Gervigreind og sjálfvirkni</h2>
+    <p>
+      Spurðu á íslensku í Glögg eða notaðu ChatGPT, Microsoft Copilot eða
+      Claude. Heimildir þínar í Glögg ráða hvaða gögn aðstoðarmaðurinn má sækja.
+    </p>
+    <blockquote>
+      „Hvað eigum við mikið útistandandi í gjaldföllnum kröfum og hvaða
+      viðskiptavinir skulda mest?“
+    </blockquote>
+    <blockquote>
+      „Hvaða birgjar hafa hækkað verð frá síðustu áramótum? Berðu saman
+      innkaupsverð sömu vara.“
+    </blockquote>
+    <blockquote>
+      „Taktu saman rekstur síðasta mánaðar fyrir stjórnarfundinn. Sýndu
+      sérstaklega hvar kostnaður fór fram úr áætlun.“
+    </blockquote>
+    <h3>Þú setur reglurnar</h3>
+    <p>
+      Með tímanum getur Glögg líka lesið inn reikninga, lagt til bókhaldslykla
+      og munað samþykktar reglur fyrir hvern birgi. Þú ákveður hvað má gerast
+      sjálfkrafa, hvað þarf að yfirfara og hver má samþykkja fjárhagslegar
+      ákvarðanir.
+    </p>
+  </section>
+  <section id="privacy">
+    <h2>Þitt eigið umhverfi</h2>
+    <p>
+      Hjá okkur fær hvert fyrirtæki eigið Glögg-umhverfi, hvort sem það rekur
+      eina verslun eða samstæðu. Innan þess geturðu tengt mörg félög og stýrt
+      aðgangi að hverju fyrir sig.
+    </p>
+    <h3>Hvað er aðskilið?</h3>
+    <p>
+      Hver viðskiptavinur fær sitt eigið eintak af Glögg, eigin gagnagrunn og
+      sérstakt geymslusvæði fyrir gögn og skýrslur. Gagnavinnslan fer fram í
+      aðskildum keyrslum. Við úthlutum hverju umhverfi reikniafli og minni eftir
+      þörfum.
+    </p>
+    <h3>Hver ræður yfir gögnunum?</h3>
+    <p>
+      Gögnin eru þín. Þú ákveður hver fær að sjá þau og hvað hver og einn má
+      gera. Verslunarstjóri getur til dæmis fylgst með sölu í sínu félagi á
+      meðan fjármálastjóri ber saman öll félögin.
+    </p>
+    <h3>Hverju deila viðskiptavinir?</h3>
+    <p>
+      Við nýtum sameiginlega skýjaþjóna í Evrópu til að halda kostnaði niðri.
+      Við sjáum um gagnagrunna, afritun og rekstur. Ef þú velur utanaðkomandi
+      gervigreindarþjónustu gilda skilmálar hennar um þau gögn sem hún fær.
+    </p>
+  </section>
+  <section id="pricing">
+    <h2>Verð og vöxtur</h2>
+    <h3>Byrjaðu á einni skýrslu</h3>
+    <p>
+      Lítið fyrirtæki á að geta notað sömu tækni og stórt. Byrjaðu til dæmis á
+      vikulegu söluuppgjöri. Þegar fleiri verslanir bætast við geturðu aukið
+      afköstin og haldið áfram að nota sömu skýrslur og vinnureglur.
+    </p>
+    <p>Við ætlum að miða verðið fyrst og fremst við þrennt.</p>
+    <ul>
+      <li>
+        <strong>Reikniafl</strong> fyrir greiningu, skýrslur og sjálfvirka
+        vinnslu.
+      </li>
+      <li>
+        <strong>Geymslurými</strong> fyrir gögnin sem þú vilt varðveita.
+      </li>
+      <li>
+        <strong>Notkun gervigreindar</strong> við greiningu og úrvinnslu
+        verkefna.
+      </li>
+    </ul>
+    <p>
+      Við skoðum bæði ókeypis leið sem nýtist í daglegum rekstri og áskrift á
+      viðráðanlegu verði. Verð og innifalin notkun liggja enn ekki fyrir.
+    </p>
+    <h3>Þegar reksturinn vex</h3>
+    <p>
+      Bættu við félagi, uppfærðu gögnin oftar eða greindu lengri sögu. Þú getur
+      aukið afköstin í sama umhverfi án þess að ráðast í nýja innleiðingu.
+    </p>
+    <h3>Þegar félögin eru mörg</h3>
+    <p>
+      Fjármálasvið fær sameiginlegt yfirlit yfir samstæðuna. Stjórnendur hvers
+      félags geta unnið með sínar tölur og fylgt eigin reglum um yfirferð og
+      samþykki.
+    </p>
+  </section>
+  <section id="faq">
+    <h2>Algengar spurningar</h2>
+    <details>
+      <summary>Hvenær get ég byrjað?</summary>
+      <p>
+        Glögg er í þróun. Hér lýsum við því sem við stefnum að. Hafðu samband
+        til að ræða hvaða verkefni þú vilt leysa fyrst og hvað er hægt að prófa
+        hverju sinni.
+      </p>
+    </details>
+    <details>
+      <summary>Þarf ég að skipta um viðskiptakerfi?</summary>
+      <p>
+        Nei. Þú heldur áfram að skrá sölu, innkaup og greiðslur í Business
+        Central. Glögg sækir gögnin þaðan og undirbýr þau fyrir greiningu.
+      </p>
+    </details>
+    <details>
+      <summary>Þarf ég að nota gervigreind?</summary>
+      <p>
+        Nei. Þú getur unnið með skýrslur í Glögg og Excel án þess að tengja
+        utanaðkomandi gervigreindarþjónustu.
+      </p>
+    </details>
+    <details>
+      <summary>Eru tölurnar alltaf í rauntíma?</summary>
+      <p>
+        Skýrslur miðast við síðustu uppfærslu. Ef þú þarft að vita hvort
+        tiltekinn reikningur hafi verið greiddur síðan þá getur Glögg sótt
+        stöðuna beint úr Business Central. Þú sérð hvor heimildin er notuð.
+      </p>
+    </details>
+    <details>
+      <summary>Hvernig er umhverfið mitt aðskilið tæknilega?</summary>
+      <p>
+        Við gerum ráð fyrir sérstöku Kubernetes-nafnrými fyrir hvern
+        viðskiptavin. Þar keyrir eigið eintak af Glögg með aðskildum vinnslum og
+        eigin mörkum fyrir reikniafl og minni. Hver viðskiptavinur fær sér
+        PostgreSQL-gagnagrunn með eigin aðgangsupplýsingum og aðskilda geymslu
+        fyrir greiningargögn.
+      </p>
+    </details>
+    <details>
+      <summary>Hvar eru gögnin hýst?</summary>
+      <p>
+        Við byggjum Glögg á skýjaþjónum Hetzner í Evrópu og veljum geymslu innan
+        Evrópusambandsins fyrir gögn í Cloudflare R2. Við gerum ráð fyrir
+        sjálfvirkri afritun og varaþjónum fyrir PostgreSQL. Staðsetning og
+        vinnsla hjá tengdum þjónustum getur verið mismunandi.
+      </p>
+    </details>
+  </section>
+  <section id="contact">
+    <h2>Hvaða skýrslu myndirðu vilja fá á mánudaginn?</h2>
+    <p>
+      Segðu okkur hvaða tölum þú tekur saman í hverri viku og hvar mestur tími
+      fer í að finna þær. Þar getum við byrjað.
+    </p>
+    <p>
+      <a class="cta" href="mailto:supergut@supergut.is?subject=Gl%C3%B6gg">
+        Segðu okkur frá skýrslunni
+      </a>
+    </p>
+  </section>
+</Glogg>

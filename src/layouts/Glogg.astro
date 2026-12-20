@@ -1,0 +1,185 @@
+---
+import Base from "./Base.astro";
+interface Props {
+  lang: "is" | "en";
+}
+const { lang } = Astro.props;
+const is = lang === "is";
+const links = [
+  ["how", "Virkni", "How it works"],
+  ["reports", "Skýrslur", "Reports"],
+  ["ai", "Gervigreind", "AI"],
+  ["privacy", "Þitt umhverfi", "Privacy"],
+  ["pricing", "Verð", "Pricing"],
+  ["faq", "Spurt og svarað", "FAQ"],
+  ["contact", "Hafa samband", "Contact"],
+];
+---
+
+<Base
+  lang={lang}
+  title={
+    is
+      ? "Glögg — Viðskiptagreind og gervigreind"
+      : "Glögg — Business intelligence and AI"
+  }
+  description={
+    is
+      ? "Við þróum Glögg fyrir fyrirtæki af öllum stærðum. Kynntu þér áform okkar um eigið gagnaumhverfi, Excel og greiningu gagna úr Business Central."
+      : "Explore our vision for Glögg, a private business intelligence environment for companies of all sizes, starting with Business Central and Excel."
+  }
+>
+  <article class="glogg">
+    <nav aria-label="Glögg">
+      <a class="logo" href="#home">
+        <img src="/icons/brand/glogg-icon.svg" width="38" height="38" alt="" />{" "}
+        Glögg
+      </a>
+      <div>
+        {links.map(([id, icelandic, english]) => (
+          <a href={"#" + id}>{is ? icelandic : english}</a>
+        ))}
+      </div>
+      <a
+        class="language"
+        lang={is ? "en" : "is"}
+        href={is ? "/glogg/en/" : "/glogg/"}
+      >
+        {is ? "English" : "Íslenska"}
+      </a>
+    </nav>
+    <slot />
+  </article>
+</Base>
+<style>
+  .glogg {
+    --accent: #990b51;
+    color: #31172b;
+  }
+  nav,
+  nav div,
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+  }
+  nav {
+    justify-content: space-between;
+    padding: 1.2rem 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  nav a {
+    text-decoration: none;
+  }
+  nav a:hover {
+    text-decoration: underline;
+  }
+  .logo {
+    gap: 0.55rem;
+    font-size: 1.5rem;
+  }
+  .language {
+    color: var(--accent);
+  }
+  @media (max-width: 1050px) {
+    nav {
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    nav div {
+      order: 3;
+      width: 100%;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+    }
+  }
+  .glogg :global(section) {
+    padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 5vw, 4rem);
+    border-bottom: 1px solid #ded7d9;
+  }
+  .glogg :global(#home) {
+    background: linear-gradient(110deg, #fffaf6, #f9e2ee);
+    border-radius: 1.4rem 1.4rem 0 0;
+  }
+  .glogg :global(.notice) {
+    color: var(--accent);
+    font-size: 0.96rem;
+    font-weight: 600;
+  }
+  .glogg :global(h1) {
+    font-size: clamp(2rem, 6vw, 4.8rem);
+    margin: 0.45em 0;
+    line-height: 1.06;
+  }
+  .glogg :global(h2) {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    margin-bottom: 1.6rem;
+    text-wrap: balance;
+  }
+  .glogg :global(h3) {
+    font-size: 1.5rem;
+    margin: 2rem 0 0.65rem;
+  }
+  .glogg :global(:is(p, li, details)) {
+    font-size: 1.12rem;
+    max-width: 66ch;
+  }
+  .glogg :global(p + p) {
+    margin-top: 1rem;
+  }
+  .glogg :global(:is(h1 + p, blockquote)) {
+    font-size: clamp(1.3rem, 2.3vw, 1.9rem);
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+    max-width: 46ch;
+  }
+  .glogg :global(blockquote) {
+    margin: 1.5rem 0;
+    border-left: 4px solid #d94889;
+    padding-left: 1.2rem;
+  }
+  .glogg :global(:is(#example, #contact)) {
+    background: #31172b;
+    color: #fffaf7;
+  }
+  .glogg :global(#contact) {
+    border-radius: 0 0 1.4rem 1.4rem;
+  }
+  .glogg :global(.cta) {
+    display: inline-block;
+    margin: 0.5rem 1rem 0 0;
+    background: var(--accent);
+    color: white;
+    padding: 0.65rem 1.25rem;
+    border-radius: 2rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .glogg :global(.cta:hover) {
+    text-decoration: underline;
+  }
+  .glogg :global(.cta + .cta) {
+    background: transparent;
+    color: var(--accent);
+    padding-inline: 0;
+  }
+  .glogg :global(#contact .cta) {
+    color: #31172b;
+    background: #ffcee3;
+  }
+  .glogg :global(details) {
+    padding: 1rem 0;
+    border-top: 1px solid #ded7d9;
+  }
+  .glogg :global(summary) {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .glogg :global(details p) {
+    margin-top: 1rem;
+  }
+  .glogg :global(ul) {
+    padding-left: 1.25rem;
+  }
+</style>
