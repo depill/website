@@ -103,16 +103,91 @@ const examples = [
             <svg aria-hidden="true" viewBox="0 0 24 24">
               <path d="M6 19a5 5 0 0 1-1-10 7 7 0 0 1 13.5 1A4.5 4.5 0 0 1 18 19Z" />
             </svg>
-            {t("Sameiginlegir innviðir í Evrópu", "Shared infrastructure in Europe")}
+            {t(
+              "Sameiginlegir innviðir í Evrópu",
+              "Shared infrastructure in Europe",
+            )}
           </div>
         </div>
         <figcaption>
           {t(
-            "Til að vernda gögnin þín fær hvert fyrirtæki sitt eigið eintak af Glögg og eigin gagnagrunn. Gögnin þín eru geymd og unnin aðskilin frá gögnum annarra fyrirtækja. Þú ræður hver fær aðgang.",
-            "To protect your data, each business will have its own copy of Glögg and its own database. Glögg will store and process your data separately from other businesses’ data. You decide who has access.",
+            "Við hönnum Glögg þannig að gögn hvers viðskiptavinar séu aðskilin frá öðrum, bæði í geymslu og vinnslu. Þú ræður hver fær aðgang að þínum gögnum.",
+            "We’re designing Glögg to keep your business data separate from other customers’ data, both in storage and during processing. You decide who has access.",
           )}
         </figcaption>
       </figure>
+    </section>
+    <section class="security">
+      <div>
+        <h2>
+          {t("Hvernig verndum við gögnin þín?", "How do we protect your data?")}
+        </h2>
+        <p>
+          {t(
+            "Hver viðskiptavinur mun fá sinn eigin gagnagrunn. Glögg mun tengjast honum með aðgangsupplýsingum sem gilda aðeins fyrir þann gagnagrunn.",
+            "Our design gives each customer a separate database with its own credentials. The connection Glögg uses to read your business data will only work with your database.",
+          )}
+        </p>
+      </div>
+      <div>
+        <details open>
+          <summary>{t("Hvar er Glögg hýst?", "Who hosts Glögg?")}</summary>
+          <p>
+            {t(
+              "Við hýsum Glögg í Helsinki hjá ",
+              "We host Glögg in Helsinki with ",
+            )}
+            <a href="https://www.hetzner.com/self-hosting/">Hetzner</a>
+            {t(
+              ", þýsku fjölskyldufyrirtæki sem á og rekur gagnaverið.",
+              ", a family-owned German company that owns and operates the data centre.",
+            )}
+          </p>
+        </details>
+        <details>
+          <summary>{t("Hvað er aðskilið?", "What runs separately?")}</summary>
+          <p>
+            {t(
+              "Við erum að byggja upp sérstakt vinnuumhverfi fyrir hvern viðskiptavin. Þar mun eigið eintak af Glögg vinna úr gögnunum og útbúa skýrslur. Fleiri en eitt félag getur tilheyrt sama vinnuumhverfi.",
+              "We’re building a private workspace for each customer. A separate instance of Glögg will process your data and prepare your reports. You can bring several companies into that workspace.",
+            )}
+          </p>
+          <p>
+            {t(
+              "Hver viðskiptavinur fær sérstakt geymslusvæði fyrir afrit af gögnum úr viðskiptakerfinu. Við notum ",
+              "Each customer gets private storage for data extracted from their business systems. We use ",
+            )}
+            <a href="https://developers.cloudflare.com/r2/reference/data-location/">
+              Cloudflare R2
+            </a>
+            {t(
+              " og veljum geymslu innan Evrópusambandsins.",
+              " with storage restricted to the European Union.",
+            )}
+          </p>
+        </details>
+        <details>
+          <summary>
+            {t(
+              "Hvernig er tengingin varin?",
+              "How is the connection protected?",
+            )}
+          </summary>
+          <p>
+            {t(
+              "Vafrinn þinn tengist Glögg um dulkóðaða HTTPS-tengingu. Við notum ",
+              "Your browser connects over HTTPS. We use ",
+            )}
+            <a href="https://developers.cloudflare.com/tunnel/concepts/">
+              Cloudflare Tunnel
+            </a>
+            {t(
+              " til að koma beiðnum áfram án þess að opna fyrir beinar tengingar við Glögg-þjónustuna af netinu.",
+              " to route requests to Glögg without exposing the application directly to the public internet.",
+            )}
+          </p>
+        </details>
+      </div>
     </section>
     <section class="story">
       <div>
@@ -343,6 +418,29 @@ const examples = [
   h2 + p,
   p + p {
     margin-top: 1.2rem;
+  }
+  .security {
+    align-items: start;
+    border-top: 1px solid #dde4e1;
+  }
+  details {
+    border-bottom: 1px solid #dde4e1;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 650;
+    padding: 1rem 0;
+    color: var(--berry);
+  }
+  details:first-child summary {
+    padding-top: 0;
+  }
+  details p {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+  }
+  details a {
+    color: var(--berry);
   }
   .story,
   .more {
