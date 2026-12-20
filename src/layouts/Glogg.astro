@@ -5,181 +5,448 @@ interface Props {
 }
 const { lang } = Astro.props;
 const is = lang === "is";
-const links = [
-  ["how", "Virkni", "How it works"],
-  ["reports", "Skýrslur", "Reports"],
-  ["ai", "Gervigreind", "AI"],
-  ["privacy", "Þitt umhverfi", "Privacy"],
-  ["pricing", "Verð", "Pricing"],
-  ["faq", "Spurt og svarað", "FAQ"],
-  ["contact", "Hafa samband", "Contact"],
+const t = (icelandic: string, english: string) => (is ? icelandic : english);
+const examples = [
+  [t("Miðbær", "City centre"), "32%", "32%"],
+  [t("Höfn", "Harbour"), "32%", "26%"],
+  [t("Samtals", "Overall"), "32%", "29%"],
 ];
 ---
 
 <Base
   lang={lang}
-  title={
-    is
-      ? "Glögg — Viðskiptagreind og gervigreind"
-      : "Glögg — Business intelligence and AI"
-  }
-  description={
-    is
-      ? "Við þróum Glögg fyrir fyrirtæki af öllum stærðum. Kynntu þér áform okkar um eigið gagnaumhverfi, Excel og greiningu gagna úr Business Central."
-      : "Explore our vision for Glögg, a private business intelligence environment for companies of all sizes, starting with Business Central and Excel."
-  }
+  title={t(
+    "Glögg — Viðskiptagreind fyrir Business Central",
+    "Glögg — Business intelligence for Business Central",
+  )}
+  description={t(
+    "Glögg er í þróun. Greindu sölu, framlegð og birgðir í eigin umhverfi. Grunnútgáfan verður alltaf ókeypis.",
+    "Glögg is in development. Explore sales, margins and inventory in a private workspace. The core product will always be free.",
+  )}
 >
-  <article class="glogg">
-    <nav aria-label="Glögg">
-      <a class="logo" href="#home">
-        <img src="/icons/brand/glogg-icon.svg" width="38" height="38" alt="" />{" "}
-        Glögg
-      </a>
+  <article>
+    <section class="hero">
       <div>
-        {links.map(([id, icelandic, english]) => (
-          <a href={"#" + id}>{is ? icelandic : english}</a>
-        ))}
+        <div class="name">
+          <img
+            src="/icons/brand/glogg-icon.svg"
+            width="42"
+            height="42"
+            alt=""
+          />{" "}
+          Glögg <small>{t("Í þróun", "In development")}</small>
+        </div>
+        <h1>
+          {t("Þín gögn.", "Your data.")}
+          <br />
+          {t("Þitt umhverfi.", "Your environment.")}
+          <br />
+          <em>{t("Þinn hraði.", "Your pace.")}</em>
+        </h1>
+        <p>
+          {t(
+            "Með Glögg geturðu greint sölu, framlegð og birgðir úr Business Central í þínu eigin umhverfi. Grunnútgáfan verður alltaf ókeypis.",
+            "We’re building Glögg so you can explore sales, margins and inventory from Business Central in your own private workspace. The core product will always be free.",
+          )}
+        </p>
+        <div class="join">
+          <a class="action" href="#signup">
+            {t("Skrá mig", "Sign up")} <span aria-hidden="true">↓</span>
+          </a>
+          <span>{t("Opnar síðar", "Coming soon")}</span>
+        </div>
       </div>
-      <a
-        class="language"
-        lang={is ? "en" : "is"}
-        href={is ? "/glogg/en/" : "/glogg/"}
-      >
-        {is ? "English" : "Íslenska"}
-      </a>
-    </nav>
-    <slot />
+      <figure>
+        <div class="diagram">
+          {[
+            t("Þitt fyrirtæki", "Your business"),
+            t("Annað fyrirtæki", "Another business"),
+          ].map((name, i) => (
+            <div class:list={["lane", { other: i === 1 }]}>
+              <strong>{name}</strong>
+              <svg class="arrow" aria-hidden="true" viewBox="0 0 20 36">
+                <path d="M10 0v32m-5-5 5 5 5-5" />
+              </svg>
+              <div class="private">
+                <svg class="lock" aria-hidden="true" viewBox="0 0 24 24">
+                  <rect x="4" y="10" width="16" height="12" rx="3" />
+                  <path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2" />
+                </svg>
+                {[
+                  t("Gögn", "Data"),
+                  t("Vinnsla", "Processing"),
+                  t("Skýrslur", "Reports"),
+                ].map((label, n) => (
+                  <div class="item">
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                      {n === 0 ? (
+                        <>
+                          <ellipse cx="12" cy="5" rx="9" ry="3" />
+                          <path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0" />
+                        </>
+                      ) : n === 1 ? (
+                        <>
+                          <rect x="5" y="5" width="14" height="14" rx="3" />
+                          <path d="M10 10h4v4h-4zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3" />
+                        </>
+                      ) : (
+                        <path d="M3 3v18h18M8 16v-5m5 5V4m5 12V8" />
+                      )}
+                    </svg>
+                    {label}
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+          <div class="cloud">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M6 19a5 5 0 0 1-1-10 7 7 0 0 1 13.5 1A4.5 4.5 0 0 1 18 19Z" />
+            </svg>
+            {t("Sameiginleg hýsing í Evrópu", "Shared hosting in Europe")}
+          </div>
+        </div>
+        <figcaption>
+          {t(
+            "Hvert fyrirtæki mun fá sitt eigið eintak af Glögg og sérstakan gagnagrunn. Þú ræður hver fær aðgang. Sameiginleg hýsing heldur kostnaðinum niðri.",
+            "Each business will get its own copy of Glögg and its own database. You choose who has access. Sharing the underlying servers keeps costs down.",
+          )}
+        </figcaption>
+      </figure>
+    </section>
+    <section class="story">
+      <div>
+        <h2>
+          {t(
+            "Salan jókst. Af hverju lækkaði framlegðin úr 32% í 29%?",
+            "Sales went up. Why did our margin fall?",
+          )}
+        </h2>
+        <p>
+          {t(
+            "Segjum að þú rekir tvær verslanir. Þú spyrð Glögg á íslensku og sérð strax í hvorri versluninni breytingin varð. Í Excel geturðu svo skoðað hvaða vörur skýra lækkunina.",
+            "Imagine you run two stores. Ask Glögg what changed and you can see which store to look at first. Open the breakdown in Excel to find the products behind the drop.",
+          )}
+        </p>
+      </div>
+      <table>
+        <caption>
+          {t(
+            "Framlegð eftir verslun · Dæmi",
+            "Gross margin by store · Example",
+          )}
+        </caption>
+        <thead>
+          <tr>
+            <th>{t("Verslun", "Store")}</th>
+            <th>{t("Maí", "May")}</th>
+            <th>{t("Júní", "June")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {examples.map(([store, a, b]) => (
+            <tr>
+              <th scope="row">{store}</th>
+              <td>{a}</td>
+              <td>{b}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+    <section class="more">
+      <h2>{t("Í Excel eða beint í Glögg", "In Excel or right in Glögg")}</h2>
+      <div>
+        <p>
+          {t(
+            "Við byrjum á Business Central. Þú velur félögin og hversu oft Glögg sækir gögnin. Greiningin fer fram í Glögg og síðasta skýrsla er áfram aðgengileg meðan sú næsta er í vinnslu.",
+            "We’re starting with Business Central. Choose which companies to connect and how often to refresh. Glögg runs the analysis separately, keeping the last report available while the next one is prepared.",
+          )}
+        </p>
+        <p>
+          {t(
+            "Þú sérð hvenær tölurnar voru uppfærðar og hvenær Glögg sækir stöðuna beint í Business Central. Við stefnum á tengingar við Excel, ChatGPT, Microsoft Copilot og Claude. Sömu aðgangsheimildir gilda alls staðar.",
+            "You’ll see when the figures were refreshed and when an answer comes directly from Business Central. We plan to support Excel, ChatGPT, Microsoft Copilot and Claude alongside the web app, with the same access permissions.",
+          )}
+        </p>
+      </div>
+    </section>
+    <section id="signup">
+      <h2>{t("Alltaf ókeypis.", "Free forever.")}</h2>
+      <p>
+        {t(
+          "Grunnútgáfa Glögg verður alltaf ókeypis. Síðar geturðu keypt meira reikniafl eða inneign fyrir gervigreind ef þú þarft á því að halda.",
+          "The core version of Glögg will always be free. Later, you’ll be able to buy extra computing power or AI credits separately if you need them.",
+        )}
+      </p>
+      <strong>
+        {t("Skráning opnar síðar.", "Free sign-up is coming soon.")}
+      </strong>
+    </section>
   </article>
 </Base>
 <style>
-  .glogg {
-    --accent: #990b51;
-    color: #31172b;
+  article {
+    --berry: #a90d59;
+    --ink: #192928;
+    color: var(--ink);
+    font-size: 1.12rem;
+    line-height: 1.55;
   }
-  nav,
-  nav div,
-  .logo {
+  section {
+    display: grid;
+    grid-template-columns: 1.12fr 1fr;
+    align-items: center;
+    gap: 6%;
+    padding: clamp(3rem, 6vw, 6rem) 0;
+  }
+  .name,
+  .cloud,
+  .item {
     display: flex;
     align-items: center;
-    gap: 1.2rem;
+    gap: 0.65rem;
   }
-  nav {
-    justify-content: space-between;
-    padding: 1.2rem 0;
-    font-size: 0.95rem;
-    font-weight: 600;
+  .name {
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
   }
-  nav a {
-    text-decoration: none;
+  small {
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: #586560;
+    border-left: 1px solid #ccd5d1;
+    padding-left: 0.8rem;
+    margin-left: 0.25rem;
   }
-  nav a:hover {
-    text-decoration: underline;
+  h1 {
+    font-size: clamp(2.7rem, 5vw, 4rem);
+    letter-spacing: -0.065em;
+    line-height: 1.04;
+    margin: 1.6rem 0;
   }
-  .logo {
-    gap: 0.55rem;
-    font-size: 1.5rem;
+  em {
+    color: var(--berry);
+    font-style: normal;
   }
-  .language {
-    color: var(--accent);
+  p,
+  figcaption {
+    color: #455451;
+    text-wrap: pretty;
   }
-  @media (max-width: 1050px) {
-    nav {
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-    nav div {
-      order: 3;
-      width: 100%;
-      flex-wrap: wrap;
-      gap: 0.5rem 1rem;
-    }
-  }
-  .glogg :global(section) {
-    padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 5vw, 4rem);
-    border-bottom: 1px solid #ded7d9;
-  }
-  .glogg :global(#home) {
-    background: linear-gradient(110deg, #fffaf6, #f9e2ee);
-    border-radius: 1.4rem 1.4rem 0 0;
-  }
-  .glogg :global(.notice) {
-    color: var(--accent);
+  .join {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 1.6rem;
     font-size: 0.96rem;
+    color: #53625e;
+  }
+  .action {
+    background: var(--berry);
+  }
+  .action:hover {
+    background: #790740;
+  }
+  figure {
+    margin: 0;
+  }
+  .diagram {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem;
+    padding: clamp(0.8rem, 2vw, 1.7rem);
+    background: #faf6f4;
+    border-radius: 1.65rem;
+  }
+  .lane {
+    --tone: var(--berry);
+    --light: #fff4f9;
+    --line: #da87ad;
+    text-align: center;
+    color: var(--tone);
+    font-size: 1rem;
+  }
+  .other {
+    --tone: #47605d;
+    --light: #f2f8f6;
+    --line: #93afaa;
+  }
+  svg {
+    stroke: currentColor;
+    stroke-width: 1.7;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    width: 22px;
+    height: 22px;
+    flex: none;
+  }
+  .arrow {
+    display: block;
+    margin: 0.45rem auto 0.9rem;
+    height: 32px;
+    width: 18px;
+  }
+  .private {
+    position: relative;
+    display: grid;
+    gap: 0.5rem;
+    border: 1.5px solid var(--line);
+    background: var(--light);
+    border-radius: 1rem;
+    padding: 1.55rem 0.75rem 0.8rem;
+  }
+  .lock {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 7px;
+    background: var(--tone);
+    color: white;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+  }
+  .item {
+    color: var(--tone);
+    background: white;
+    border-radius: 0.55rem;
+    font-weight: 600;
+    text-align: left;
+    padding: 0.75rem;
+    box-shadow: 0 1px 3px #37213110;
+  }
+  .cloud {
+    grid-column: 1/-1;
+    justify-content: center;
+    padding: 0.8rem;
+    background: #ebe6e3;
+    border-radius: 0.8rem;
+    font-size: 0.94rem;
     font-weight: 600;
   }
-  .glogg :global(h1) {
-    font-size: clamp(2rem, 6vw, 4.8rem);
-    margin: 0.45em 0;
-    line-height: 1.06;
+  figcaption {
+    font-size: 0.97rem;
+    margin-top: 1rem;
   }
-  .glogg :global(h2) {
-    font-size: clamp(1.8rem, 4vw, 3rem);
-    margin-bottom: 1.6rem;
+  h2 {
+    font-size: clamp(2rem, 3vw, 2.75rem);
+    letter-spacing: -0.05em;
+    line-height: 1.12;
     text-wrap: balance;
   }
-  .glogg :global(h3) {
-    font-size: 1.5rem;
-    margin: 2rem 0 0.65rem;
+  h2 + p,
+  p + p {
+    margin-top: 1.2rem;
   }
-  .glogg :global(:is(p, li, details)) {
-    font-size: 1.12rem;
-    max-width: 66ch;
+  .story,
+  .more {
+    border-top: 1px solid #dde4e1;
   }
-  .glogg :global(p + p) {
-    margin-top: 1rem;
+  table {
+    font-variant-numeric: tabular-nums;
+    font-size: 1rem;
+    border-collapse: collapse;
   }
-  .glogg :global(:is(h1 + p, blockquote)) {
-    font-size: clamp(1.3rem, 2.3vw, 1.9rem);
-    line-height: 1.3;
-    letter-spacing: -0.025em;
-    max-width: 46ch;
+  caption {
+    text-align: left;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
   }
-  .glogg :global(blockquote) {
-    margin: 1.5rem 0;
-    border-left: 4px solid #d94889;
-    padding-left: 1.2rem;
+  th,
+  td {
+    text-align: right;
+    border-bottom: 1px solid #dde4e1;
+    padding: 0.65rem 0.5rem;
+    font-weight: 500;
   }
-  .glogg :global(:is(#example, #contact)) {
-    background: #31172b;
-    color: #fffaf7;
+  th:first-child {
+    text-align: left;
   }
-  .glogg :global(#contact) {
-    border-radius: 0 0 1.4rem 1.4rem;
+  thead th {
+    color: #53625e;
+    font-size: 0.92rem;
   }
-  .glogg :global(.cta) {
-    display: inline-block;
-    margin: 0.5rem 1rem 0 0;
-    background: var(--accent);
-    color: white;
-    padding: 0.65rem 1.25rem;
-    border-radius: 2rem;
-    font-weight: 600;
-    text-decoration: none;
+  tbody tr:nth-child(2) {
+    background: #fff0f6;
+    color: var(--berry);
   }
-  .glogg :global(.cta:hover) {
-    text-decoration: underline;
+  tbody tr:last-child > * {
+    font-weight: 700;
   }
-  .glogg :global(.cta + .cta) {
-    background: transparent;
-    color: var(--accent);
-    padding-inline: 0;
+  .more {
+    align-items: start;
   }
-  .glogg :global(#contact .cta) {
-    color: #31172b;
-    background: #ffcee3;
+  #signup {
+    display: block;
+    background: #fff2f7;
+    border-radius: 1.5rem;
+    padding: clamp(1.5rem, 5vw, 4rem);
+    text-align: center;
   }
-  .glogg :global(details) {
-    padding: 1rem 0;
-    border-top: 1px solid #ded7d9;
+  #signup p {
+    max-width: 58ch;
+    margin-inline: auto;
   }
-  .glogg :global(summary) {
-    cursor: pointer;
-    font-weight: 600;
+  #signup strong {
+    display: block;
+    color: var(--berry);
+    margin-top: 1.25rem;
   }
-  .glogg :global(details p) {
-    margin-top: 1rem;
+  @media (max-width: 940px) {
+    section {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      max-width: 640px;
+      margin: auto;
+    }
+    .hero {
+      padding-top: 2rem;
+    }
+    .lane {
+      font-size: 0.96rem;
+    }
   }
-  .glogg :global(ul) {
-    padding-left: 1.25rem;
+  @media (max-width: 520px) {
+    article {
+      font-size: 1.04rem;
+    }
+    h1 {
+      font-size: clamp(1.9rem, 9.6vw, 3rem);
+    }
+    .lane,
+    .cloud {
+      font-size: 0.85rem;
+    }
+    .diagram {
+      gap: 0.55rem;
+      padding: 0.7rem;
+    }
+    .item {
+      padding: 0.55rem 0.3rem;
+      gap: 0.32rem;
+    }
+    .item svg {
+      width: 18px;
+    }
+    .private {
+      padding: 1.35rem 0.35rem 0.45rem;
+    }
+    .lane strong {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.8em;
+      line-height: 1.25;
+    }
+    th,
+    td {
+      padding: 0.6rem 0.3rem;
+    }
   }
 </style>

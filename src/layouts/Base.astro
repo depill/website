@@ -20,6 +20,13 @@ const pageTitle = title
   : "Supergut — Hugbúnaður fyrir íslenskan rekstur";
 const path = Astro.url.pathname;
 const is = lang === "is";
+const alternateLang = is ? "en" : "is";
+const product = path.match(/^\/(glogg|pos)\/(?:en\/)?$/)?.[1];
+const alternate = product
+  ? `/${product}/${is ? "en/" : ""}`
+  : /^\/pos\/(privacy|support)\/(is|en)\/$/.test(path)
+    ? path.replace(/(is|en)\/$/, alternateLang + "/")
+    : undefined;
 ---
 
 <!doctype html>
@@ -33,6 +40,16 @@ const is = lang === "is";
     <meta name="publisher" content={site.company} />
     <meta name="theme-color" content="#ffffff" />
     <link rel="canonical" href={new URL(path, site.url)} />
+    {alternate && (
+      <link
+        rel="alternate"
+        hreflang={alternateLang}
+        href={new URL(alternate, site.url)}
+      />
+    )}
+    {alternate && (
+      <link rel="alternate" hreflang={lang} href={new URL(path, site.url)} />
+    )}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
@@ -55,9 +72,33 @@ const is = lang === "is";
         <a href="/docs/">{is ? "Leiðbeiningar" : "Guides"}</a>
         <a href="/about/">{is ? "Um okkur" : "About"}</a>
       </nav>
-      <a class="action" href="/about/#samband">
-        {is ? "Hafa samband" : "Contact"} <span aria-hidden="true">↗</span>
-      </a>
+      {alternate ? (
+        <a
+          class="language"
+          href={alternate}
+          lang={alternateLang}
+          hreflang={alternateLang}
+        >
+          <svg
+            aria-hidden="true"
+            width="19"
+            height="19"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <ellipse cx="12" cy="12" rx="4.3" ry="10" />
+            <path d="M2 12h20" />
+          </svg>
+          {is ? "English" : "Íslenska"}
+        </a>
+      ) : (
+        <a class="action" href="/about/#samband">
+          {is ? "Hafa samband" : "Contact"} <span aria-hidden="true">↗</span>
+        </a>
+      )}
     </header>
     <main id="main" class:list={{ "site-shell": path !== "/" }}>
       <slot />
@@ -70,14 +111,34 @@ const is = lang === "is";
         <p>Kt. {site.registration}</p>
       </div>
       <div class="footer-details">
-        <a href="/about/#samband">{is ? "Hafa samband" : "Contact"}</a>
-        <a href={`/pos/privacy/${lang}/`}>
-          {is ? "Persónuvernd Molla POS" : "Molla POS privacy"}
-        </a>
-        <a href={`/pos/support/${lang}/`}>
-          {is ? "Aðstoð við Molla POS" : "Molla POS support"}
-        </a>
+        {product === "glogg" ? (
+          <a href={is ? "/pos/" : "/pos/en/"}>Molla POS</a>
+        ) : (
+          <>
+            <a href="/about/#samband">{is ? "Hafa samband" : "Contact"}</a>
+            <a href={`/pos/privacy/${lang}/`}>
+              {is ? "Persónuvernd Molla POS" : "Molla POS privacy"}
+            </a>
+            <a href={`/pos/support/${lang}/`}>
+              {is ? "Aðstoð við Molla POS" : "Molla POS support"}
+            </a>
+          </>
+        )}
       </div>
     </footer>
   </body>
 </html>
+
+<style>
+  .language {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.5rem 0;
+  }
+  .language:hover {
+    text-decoration: underline;
+  }
+</style>
