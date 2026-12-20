@@ -26,7 +26,7 @@ const examples = [
   )}
 >
   <article>
-    <section class="hero">
+    <section class="glogg-hero">
       <div>
         <div class="name">
           <GloggIcon /> Glögg <small>{t("Í þróun", "In development")}</small>
@@ -170,15 +170,22 @@ const examples = [
           </summary>
           <p>
             {t(
-              "Vafrinn þinn tengist Glögg um dulkóðaða HTTPS-tengingu. Við notum ",
-              "Your browser connects over HTTPS. We use ",
+              "Tengingin milli vafrans þíns og Glögg er dulkóðuð og styður TLS 1.3. Glögg notar einnig dulkóðaða HTTPS-tengingu til að sækja gögn úr Business Central.",
+              "Your browser’s connection to Glögg is encrypted and supports TLS 1.3. Glögg also uses an encrypted HTTPS connection to retrieve data from Business Central.",
+            )}
+          </p>
+          <p>
+            <a href="https://developers.cloudflare.com/waf/">Cloudflare WAF</a>
+            {t(
+              " er eldveggur sem skoðar beiðnir og hjálpar til við að stöðva árásir áður en þær ná til Glögg. ",
+              " inspects incoming requests and helps block attacks before they reach Glögg. ",
             )}
             <a href="https://developers.cloudflare.com/tunnel/concepts/">
               Cloudflare Tunnel
             </a>
             {t(
-              " til að koma beiðnum áfram án þess að opna fyrir beinar tengingar við Glögg-þjónustuna af netinu.",
-              " to route requests to Glögg without exposing the application directly to the public internet.",
+              " flytur beiðnirnar áfram til Glögg án þess að opna fyrir beinar tengingar af netinu.",
+              " forwards requests to Glögg without exposing the application directly to the public internet.",
             )}
           </p>
         </details>
@@ -498,7 +505,7 @@ const examples = [
       max-width: 640px;
       margin: auto;
     }
-    .hero {
+    .glogg-hero {
       padding-top: 2rem;
     }
     .lane {
