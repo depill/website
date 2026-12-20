@@ -89,12 +89,12 @@ const examples = [
 <Base
   lang={lang}
   title={t(
-    "Glögg — Þitt eigið gagnavöruhús",
-    "Glögg — Your own managed data warehouse",
+    "Glögg — Gervigreind sem les í tölurnar",
+    "Glögg — Your own AI analyst",
   )}
   description={t(
-    "Glögg setur upp og rekur gagnavöruhús fyrir fyrirtækið þitt. Greindu sölu, birgðir og fjárhag án þess að þurfa eigið viðskiptagreindarteymi.",
-    "Glögg builds and runs a data warehouse for your business. Explore sales, stock and financial data without hiring a dedicated BI team.",
+    "Spurðu Glögg á íslensku um sölu, birgðir og bókhald. Glögg hjálpar litlum og meðalstórum fyrirtækjum að greina reksturinn með gögnum úr Business Central.",
+    "Ask Glögg about sales, stock and bookkeeping in plain language. An AI analyst for small and midsize businesses, using figures from Business Central.",
   )}
 >
   <article>
@@ -104,19 +104,19 @@ const examples = [
           <GloggIcon /> Glögg <small>{t("Í þróun", "In development")}</small>
         </div>
         <h1>
-          {t("Þitt eigið", "Your own")}{" "}
-          <em>{t("gagnavöruhús", "data warehouse")}</em>
+          {t("Gervigreind sem", "Your own")}{" "}
+          <em>{t("les í tölurnar", "AI analyst")}</em>
         </h1>
         <p>
           {t(
-            "Við sjáum um uppsetningu og rekstur. Glögg sækir gögnin, uppfærir þau reglulega og skipuleggur þau fyrir hraða greiningu. Þú þarft ekki að ráða sérstakt teymi í viðskiptagreind.",
-            "Glögg builds and runs a data warehouse for your business. We bring in your data, keep it up to date and organise it for fast analysis. You don’t need a dedicated business intelligence team.",
+            "Glögg er stafrænn aðstoðarmaður fyrir lítil og meðalstór fyrirtæki. Þú færð svör við spurningum um reksturinn sem þú myndir annars leggja fyrir bókara eða greinanda.",
+            "Running a small business without a bookkeeper or analyst on staff? Ask Glögg the questions you’d usually bring to them.",
           )}
         </p>
         <p>
           {t(
-            "Fyrsta tengingin er við Business Central. Þú getur spurt á íslensku í ChatGPT um sölu, birgðir og fjárhag.",
-            "Our first connection is to Business Central. You can ask about sales, stock and finances in ChatGPT.",
+            "Spurðu á íslensku í ChatGPT. Glögg notar gögn úr Business Central til að bera saman sölu milli vikna, sýna hvað er frátekið á lager eða taka saman hreyfingar á bókhaldslykli.",
+            "Ask in ChatGPT. Glögg uses your Business Central figures to compare weekly sales, check how much stock is reserved or summarise activity on a ledger account.",
           )}
         </p>
         <div class="join">
@@ -172,18 +172,21 @@ const examples = [
     <section class="more">
       <div>
         <h2>
-          {t("Hvað gerir greininguna hraða?", "What makes analysis fast?")}
+          {t(
+            "Hvað liggur að baki svarinu?",
+            "Where does the answer come from?",
+          )}
         </h2>
         <p>
           {t(
-            "Segjum að þú skoðir sölu í júní og viljir svo bera saman einstakar vikur. Glögg hefur þegar sótt sölufærslurnar og skipulagt þær í gagnavöruhúsinu. Þú getur því skipt um sjónarhorn án þess að sækja sömu færslur aftur úr Business Central.",
-            "Say you’ve checked June sales and now want to compare individual weeks. Glögg has already collected and organised the sales entries in your warehouse. You can explore the same figures from different angles without fetching those entries from Business Central again.",
+            "„Hvað seldum við fyrir í júní?“ Glögg leggur saman bókaða sölu á sölulyklum félagsins. Spurðu svo „Hvaða vika var best?“ og fáðu sömu tölur sundurliðaðar eftir vikum.",
+            "“How much did we sell in June?” Glögg adds up posted sales across your company’s sales accounts. Ask “Which week was strongest?” to see the same figures broken down by week.",
           )}
         </p>
         <p>
           {t(
-            "Þú sérð til hvaða tíma tölurnar ná og getur unnið áfram með síðustu skýrslu meðan gögnin uppfærast.",
-            "You can check how recent the figures are and keep using the last completed report while the next one is being prepared.",
+            "Þú getur líka spurt hvaða félag svarið á við og til hvaða tíma gögnin ná. Glögg miðar við síðustu uppfærslu.",
+            "Glögg uses the last completed report. You can ask which company the figures cover and how recent they are.",
           )}
         </p>
       </div>
