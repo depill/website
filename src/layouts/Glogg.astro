@@ -89,12 +89,12 @@ const examples = [
 <Base
   lang={lang}
   title={t(
-    "Glögg — Viðskiptagreind fyrir Business Central",
-    "Glögg — Business intelligence for Business Central",
+    "Glögg — Þitt eigið gagnavöruhús",
+    "Glögg — Your own managed data warehouse",
   )}
   description={t(
-    "Spurðu á íslensku um bókaða sölu, birgðir og fjárhag í Business Central. Skoðaðu dæmi um svör úr Glögg.",
-    "Ask about posted sales, stock and ledger movements in Business Central. Explore example answers from Glögg.",
+    "Glögg setur upp og rekur gagnavöruhús fyrir fyrirtækið þitt. Greindu sölu, birgðir og fjárhag án þess að þurfa eigið viðskiptagreindarteymi.",
+    "Glögg builds and runs a data warehouse for your business. Explore sales, stock and financial data without hiring a dedicated BI team.",
   )}
 >
   <article>
@@ -104,14 +104,19 @@ const examples = [
           <GloggIcon /> Glögg <small>{t("Í þróun", "In development")}</small>
         </div>
         <h1>
-          {t("Spurðu um", "Ask about your")}{" "}
-          <em>{t("reksturinn", "business")}</em>{" "}
-          {t("á íslensku.", "in ChatGPT.")}
+          {t("Þitt eigið", "Your own")}{" "}
+          <em>{t("gagnavöruhús", "data warehouse")}</em>
         </h1>
         <p>
           {t(
-            "Glögg tengir ChatGPT við gögn úr Business Central. Sjáðu hvaða vika var söluhæst, hvað er frátekið á lager eða hvernig hreyfingar skiptast á bókhaldslykla.",
-            "Which week had the highest sales? How much stock is reserved? Glögg connects ChatGPT to your latest Business Central report so you can ask in your own words.",
+            "Við sjáum um uppsetningu og rekstur. Glögg sækir gögnin, uppfærir þau reglulega og skipuleggur þau fyrir hraða greiningu. Þú þarft ekki að ráða sérstakt teymi í viðskiptagreind.",
+            "Glögg builds and runs a data warehouse for your business. We bring in your data, keep it up to date and organise it for fast analysis. You don’t need a dedicated business intelligence team.",
+          )}
+        </p>
+        <p>
+          {t(
+            "Fyrsta tengingin er við Business Central. Þú getur spurt á íslensku í ChatGPT um sölu, birgðir og fjárhag.",
+            "Our first connection is to Business Central. You can ask about sales, stock and finances in ChatGPT.",
           )}
         </p>
         <div class="join">
@@ -164,22 +169,21 @@ const examples = [
         </fieldset>
       </div>
     </section>
-    <ExcelPreview lang={lang} weeks={weeks} />
     <section class="more">
       <div>
         <h2>
-          {t("Hversu nýjar eru tölurnar?", "How recent are the figures?")}
+          {t("Hvað gerir greininguna hraða?", "What makes analysis fast?")}
         </h2>
         <p>
           {t(
-            "Spurðu „Hvenær voru gögnin síðast uppfærð?“ Glögg sýnir hvaða félag svarið á við og til hvaða tíma gögnin ná.",
-            "Ask “When was the data last updated?” Glögg identifies the company and shows how far the figures run.",
+            "Segjum að þú skoðir sölu í júní og viljir svo bera saman einstakar vikur. Glögg hefur þegar sótt sölufærslurnar og skipulagt þær í gagnavöruhúsinu. Þú getur því skipt um sjónarhorn án þess að sækja sömu færslur aftur úr Business Central.",
+            "Say you’ve checked June sales and now want to compare individual weeks. Glögg has already collected and organised the sales entries in your warehouse. You can explore the same figures from different angles without fetching those entries from Business Central again.",
           )}
         </p>
         <p>
           {t(
-            "Glögg sækir gögn úr Business Central og vinnur úr þeim sérstaklega. Þú getur spurt áfram út í síðustu skýrslu á meðan sú næsta er í vinnslu.",
-            "Glögg prepares reports separately from Business Central. You can keep asking questions about the last completed report while the next one is being prepared.",
+            "Þú sérð til hvaða tíma tölurnar ná og getur unnið áfram með síðustu skýrslu meðan gögnin uppfærast.",
+            "You can check how recent the figures are and keep using the last completed report while the next one is being prepared.",
           )}
         </p>
       </div>
@@ -244,6 +248,7 @@ const examples = [
         </figcaption>
       </figure>
     </section>
+    <ExcelPreview lang={lang} weeks={weeks} />
     <section class="security">
       <div>
         <h2>
