@@ -32,24 +32,6 @@ const description = privacy
       <span class="eyebrow">Molla POS</span>
       <h1>{title}</h1>
       <p>{description}</p>
-      <nav aria-label={is ? "Tungumál" : "Language"}>
-        <a
-          href={`/pos/${Astro.params.kind}/is/`}
-          lang="is"
-          hreflang="is"
-          aria-current={is ? "page" : undefined}
-        >
-          Íslenska
-        </a>
-        <a
-          href={`/pos/${Astro.params.kind}/en/`}
-          lang="en"
-          hreflang="en"
-          aria-current={!is ? "page" : undefined}
-        >
-          English
-        </a>
-      </nav>
     </header>
     <div class="prose">
       {privacy ? (
@@ -562,9 +544,6 @@ const description = privacy
     max-width: 780px;
     margin-inline: auto;
     padding-bottom: 56px;
-  }
-  .page-heading nav {
-    margin-top: 24px;
   }
   .page-heading h1 {
     overflow-wrap: anywhere;
