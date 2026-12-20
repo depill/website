@@ -1,4 +1,5 @@
 ---
+import ExcelPreview from "../components/ExcelPreview.astro";
 import GloggIcon from "../components/GloggIcon.astro";
 import Base from "./Base.astro";
 interface Props {
@@ -7,6 +8,13 @@ interface Props {
 const { lang } = Astro.props;
 const is = lang === "is";
 const t = (icelandic: string, english: string) => (is ? icelandic : english);
+const weeks = [
+  { week: "1–7", sales: 2100000 },
+  { week: "8–14", sales: 2400000 },
+  { week: "15–21", sales: 3000000 },
+  { week: "22–28", sales: 2700000 },
+  { week: "29–30", sales: 850000 },
+];
 const examples = [
   {
     role: t("Sala", "Sales"),
@@ -19,15 +27,11 @@ const examples = [
       "Sales peaked in the week of 15–21 June, up ISK 600,000 on the previous week.",
     ),
     headers: [t("Júní", "June"), t("Bókuð sala", "Posted sales")],
-    rows: [
-      ["1–7", "2.100.000"],
-      ["8–14", "2.400.000"],
-      ["15–21", "3.000.000"],
-      ["22–28", "2.700.000"],
-      ["29–30", "850.000"],
-    ].map(([week, value]) => [
+    rows: weeks.map(({ week, sales }) => [
       week,
-      is ? value + " kr." : "ISK " + value.replaceAll(".", ","),
+      is
+        ? sales.toLocaleString("is-IS") + " kr."
+        : "ISK " + sales.toLocaleString("en-US"),
     ]),
     note: t(
       "Síðasta vikan nær aðeins yfir tvo daga í júní.",
@@ -160,6 +164,7 @@ const examples = [
         </fieldset>
       </div>
     </section>
+    <ExcelPreview lang={lang} weeks={weeks.slice(0, 4)} />
     <section class="more">
       <div>
         <h2>
