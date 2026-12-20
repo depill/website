@@ -1,4 +1,5 @@
 ---
+import GloggIcon from "../components/GloggIcon.astro";
 import Base from "./Base.astro";
 interface Props {
   lang: "is" | "en";
@@ -28,13 +29,7 @@ const examples = [
     <section class="hero">
       <div>
         <div class="name">
-          <img
-            src="/icons/brand/glogg-icon.svg"
-            width="42"
-            height="42"
-            alt=""
-          />{" "}
-          Glögg <small>{t("Í þróun", "In development")}</small>
+          <GloggIcon /> Glögg <small>{t("Í þróun", "In development")}</small>
         </div>
         <h1>
           {t("Þín gögn.", "Your data.")}

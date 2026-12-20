@@ -1,0 +1,72 @@
+<svg
+  aria-hidden="true"
+  width="42"
+  height="42"
+  viewBox="0 0 160 160"
+  fill="white"
+>
+  <rect width="160" height="160" rx="35" fill="#A90D59" />
+  <circle cx="80" cy="94" r="34" fill="none" stroke="white" stroke-width="17" />
+  <circle cx="62" cy="37" r="8" />
+  <circle class="eye" cx="95" cy="37" r="8" />
+  <path
+    class="wink"
+    d="M86 38 Q95 27 104 35"
+    stroke="white"
+    stroke-width="7"
+    stroke-linecap="round"
+    fill="none"
+  />
+</svg>
+
+<style>
+  /* One cycle of the loading mark, settling on the original app icon. */
+  .eye {
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .eye,
+    .wink {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: open-eye 1.5s ease-in-out;
+    }
+    .wink {
+      animation-name: wink;
+    }
+    @keyframes open-eye {
+      0%,
+      100% {
+        opacity: 0;
+        scale: 1 0.18;
+      }
+      5%,
+      89% {
+        opacity: 1;
+        scale: 1 0.32;
+      }
+      13%,
+      81% {
+        opacity: 1;
+        scale: 1 1;
+      }
+      93% {
+        opacity: 0;
+        scale: 1 0.18;
+      }
+    }
+    @keyframes wink {
+      0%,
+      97%,
+      100% {
+        opacity: 1;
+        scale: 1 1;
+      }
+      5%,
+      89% {
+        opacity: 0;
+        scale: 0.86 0.65;
+      }
+    }
+  }
+</style>
