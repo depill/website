@@ -1,4 +1,5 @@
 ---
+import ExcelPreview from "../components/ExcelPreview.astro";
 import GloggIcon from "../components/GloggIcon.astro";
 import Base from "./Base.astro";
 interface Props {
@@ -7,10 +8,81 @@ interface Props {
 const { lang } = Astro.props;
 const is = lang === "is";
 const t = (icelandic: string, english: string) => (is ? icelandic : english);
+const weeks = [
+  { week: "1–7", sales: 2100000 },
+  { week: "8–14", sales: 2400000 },
+  { week: "15–21", sales: 3000000 },
+  { week: "22–28", sales: 2700000 },
+  { week: "29–30", sales: 850000 },
+];
 const examples = [
-  [t("Miðbær", "City centre"), "32%", "32%"],
-  [t("Höfn", "Harbour"), "32%", "26%"],
-  [t("Samtals", "Overall"), "32%", "29%"],
+  {
+    role: t("Sala", "Sales"),
+    q: t(
+      "Hvernig breyttist salan milli vikna í júní?",
+      "How did sales change week by week in June?",
+    ),
+    a: t(
+      "Bókuð sala var mest vikuna 15.–21. júní. Hún jókst um 600 þúsund krónur frá vikunni á undan.",
+      "Sales peaked in the week of 15–21 June, up ISK 600,000 on the previous week.",
+    ),
+    headers: [t("Júní", "June"), t("Bókuð sala", "Posted sales")],
+    rows: weeks.map(({ week, sales }) => [
+      week,
+      is
+        ? sales.toLocaleString("is-IS") + " kr."
+        : "ISK " + sales.toLocaleString("en-US"),
+    ]),
+    note: t(
+      "Síðasta vikan nær aðeins yfir tvo daga í júní.",
+      "The last week includes only two days in June.",
+    ),
+  },
+  {
+    role: t("Birgðir", "Stock"),
+    q: t(
+      "Hvað eigum við mikið af bláum bolum í stærð M á hvorum stað?",
+      "How many blue T-shirts in size M do we have at each location?",
+    ),
+    a: t(
+      "Af 18 bolum á lager eru 5 fráteknir. Það eru 13 ófráteknir, þar af 10 í vöruhúsinu.",
+      "Of 18 shirts on hand, 5 are reserved. That leaves 13 unreserved, including 10 in the warehouse.",
+    ),
+    headers: [
+      t("Staður", "Location"),
+      t("Á lager", "On hand"),
+      t("Frátekið", "Reserved"),
+    ],
+    rows: [
+      [t("Verslun", "Shop"), "6", "3"],
+      [t("Vöruhús", "Warehouse"), "12", "2"],
+    ],
+    note: t(
+      "Staðan miðast við síðustu uppfærslu. Staðfestu afhendingu í Business Central.",
+      "Stock reflects the last refresh. Confirm delivery in Business Central.",
+    ),
+  },
+  {
+    role: t("Bókhald", "Finance"),
+    q: t(
+      "Hver var hreyfingin á lykli 6100 í júní?",
+      "What was the net movement on account 6100 in June?",
+    ),
+    a: t(
+      "Hreyfingin var 420.000 kr. í debet. Hér eru samanlagðar færslur mánaðarins.",
+      "Net movement was a debit of ISK 420,000. Here are the totals for the month.",
+    ),
+    headers: [
+      t("Lykill", "Account"),
+      t("Debet", "Debit"),
+      t("Kredit", "Credit"),
+    ],
+    rows: [["6100", is ? "500.000" : "500,000", is ? "80.000" : "80,000"]],
+    note: t(
+      "Fjárhæðir í krónum. Hreyfing er debet að frádregnum kredit.",
+      "Amounts in ISK. Movement is debit minus credit.",
+    ),
+  },
 ];
 ---
 
@@ -21,8 +93,8 @@ const examples = [
     "Glögg — Business intelligence for Business Central",
   )}
   description={t(
-    "Glögg er í þróun. Greindu sölu, framlegð og birgðir í eigin umhverfi. Grunnútgáfan verður alltaf ókeypis.",
-    "Glögg is in development. Explore sales, margins and inventory in a private workspace. The core product will always be free.",
+    "Spurðu á íslensku um bókaða sölu, birgðir og fjárhag í Business Central. Skoðaðu dæmi um svör úr Glögg.",
+    "Ask about posted sales, stock and ledger movements in Business Central. Explore example answers from Glögg.",
   )}
 >
   <article>
@@ -32,24 +104,84 @@ const examples = [
           <GloggIcon /> Glögg <small>{t("Í þróun", "In development")}</small>
         </div>
         <h1>
-          {t("Þín gögn.", "Your data.")}
-          <br />
-          {t("Þitt umhverfi.", "Your environment.")}
-          <br />
-          <em>{t("Þinn hraði.", "Your pace.")}</em>
+          {t("Spurðu um", "Ask about your")}{" "}
+          <em>{t("reksturinn", "business")}</em>{" "}
+          {t("á íslensku.", "in ChatGPT.")}
         </h1>
         <p>
           {t(
-            "Með Glögg geturðu greint sölu, framlegð og birgðir úr Business Central í þínu eigin umhverfi. Grunnútgáfan verður alltaf ókeypis.",
-            "We’re building Glögg so you can explore sales, margins and inventory from Business Central in your own private workspace. The core product will always be free.",
+            "Glögg tengir ChatGPT við gögn úr Business Central. Sjáðu hvaða vika var söluhæst, hvað er frátekið á lager eða hvernig hreyfingar skiptast á bókhaldslykla.",
+            "Which week had the highest sales? How much stock is reserved? Glögg connects ChatGPT to your latest Business Central report so you can ask in your own words.",
           )}
         </p>
         <div class="join">
-          <a class="action" href="#signup">
-            {t("Skrá mig", "Sign up")} <span aria-hidden="true">↓</span>
+          <a class="action" href="#examples">
+            {t("Skoða dæmi", "Explore examples")}{" "}
+            <span aria-hidden="true">↓</span>
           </a>
-          <span>{t("Opnar síðar", "Coming soon")}</span>
+          <span>{t("Alltaf ókeypis", "Free forever")}</span>
         </div>
+      </div>
+      <div id="examples">
+        <fieldset>
+          <legend>
+            {t("Dæmi með tilbúnum tölum", "Examples with fictional figures")}
+          </legend>
+          {examples.map(({ role }, i) => (
+            <label>
+              <input type="radio" name="example" value={i} checked={i === 0} />
+              {role}
+            </label>
+          ))}
+          <div aria-live="polite">
+            {examples.map(({ q, a, headers, rows, note }) => (
+              <div class="answer">
+                <p class="question">{q}</p>
+                <p>{a}</p>
+                <table aria-label={q}>
+                  <thead>
+                    <tr>
+                      {headers.map((h) => (
+                        <th scope="col">{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {rows.map(([first, ...values]) => (
+                      <tr>
+                        <th scope="row">{first}</th>
+                        {values.map((v) => (
+                          <td>{v}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <p class="note">{note}</p>
+              </div>
+            ))}
+          </div>
+        </fieldset>
+      </div>
+    </section>
+    <ExcelPreview lang={lang} weeks={weeks.slice(0, 4)} />
+    <section class="more">
+      <div>
+        <h2>
+          {t("Hversu nýjar eru tölurnar?", "How recent are the figures?")}
+        </h2>
+        <p>
+          {t(
+            "Spurðu „Hvenær voru gögnin síðast uppfærð?“ Glögg sýnir hvaða félag svarið á við og til hvaða tíma gögnin ná.",
+            "Ask “When was the data last updated?” Glögg identifies the company and shows how far the figures run.",
+          )}
+        </p>
+        <p>
+          {t(
+            "Glögg sækir gögn úr Business Central og vinnur úr þeim sérstaklega. Þú getur spurt áfram út í síðustu skýrslu á meðan sú næsta er í vinnslu.",
+            "Glögg prepares reports separately from Business Central. You can keep asking questions about the last completed report while the next one is being prepared.",
+          )}
+        </p>
       </div>
       <figure>
         <div class="diagram">
@@ -106,8 +238,8 @@ const examples = [
         </div>
         <figcaption>
           {t(
-            "Við hönnuðum Glögg þannig að gögnin þín séu geymd sér og fari ekki í sömu vinnslu og gögn annarra viðskiptavina. Þú ræður hver fær aðgang að þeim.",
-            "We designed Glögg so your data is stored separately and processed in jobs dedicated to your business. You decide who has access.",
+            "Við hönnuðum Glögg þannig að gögnin þín séu geymd sér og fari ekki í sömu vinnslu og gögn annarra viðskiptavina.",
+            "We designed Glögg to store your business data separately and process it in dedicated jobs.",
           )}
         </figcaption>
       </figure>
@@ -119,8 +251,8 @@ const examples = [
         </h2>
         <p>
           {t(
-            "Hver viðskiptavinur mun fá sinn eigin gagnagrunn. Glögg mun tengjast honum með aðgangsupplýsingum sem gilda aðeins fyrir þann gagnagrunn.",
-            "Our design gives each customer a separate database with its own credentials. The connection Glögg uses to read your business data will only work with your database.",
+            "Vinnusvæðið þitt er með eigin gagnagrunn og aðskilda geymslu fyrir skýrslur. Innskráning er sameiginleg en aðgangur að gögnum er bundinn við vinnusvæðið og félagið sem þú hefur heimild til að skoða.",
+            "Your workspace has its own database and separate report storage. Sign-in runs on a shared service. Access to reports depends on your permissions for the workspace and company.",
           )}
         </p>
       </div>
@@ -143,8 +275,8 @@ const examples = [
           <summary>{t("Hvað er aðskilið?", "What runs separately?")}</summary>
           <p>
             {t(
-              "Við erum að byggja upp sérstakt vinnuumhverfi fyrir hvern viðskiptavin. Þar mun eigið eintak af Glögg vinna úr gögnunum og útbúa skýrslur. Fleiri en eitt félag getur tilheyrt sama vinnuumhverfi.",
-              "We’re building a private workspace for each customer. A separate instance of Glögg will process your data and prepare your reports. You can bring several companies into that workspace.",
+              "Sérstök þjónusta í þínu vinnusvæði les skýrslurnar. Þegar gögnin uppfærast fer vinnslan fram í aðskildum keyrslum.",
+              "A dedicated service reads reports in your workspace. Refreshes run as separate jobs for your business.",
             )}
           </p>
           <p>
@@ -191,74 +323,22 @@ const examples = [
         </details>
       </div>
     </section>
-    <section class="story">
-      <div>
-        <h2>
-          {t(
-            "Salan jókst. Af hverju lækkaði framlegðin úr 32% í 29%?",
-            "Sales went up. Why did our margin fall?",
-          )}
-        </h2>
-        <p>
-          {t(
-            "Segjum að þú rekir tvær verslanir. Þú spyrð Glögg á íslensku og sérð strax í hvorri versluninni breytingin varð. Í Excel geturðu svo skoðað hvaða vörur skýra lækkunina.",
-            "Imagine you run two stores. Ask Glögg what changed and you can see which store to look at first. Open the breakdown in Excel to find the products behind the drop.",
-          )}
-        </p>
-      </div>
-      <table>
-        <caption>
-          {t(
-            "Framlegð eftir verslun · Dæmi",
-            "Gross margin by store · Example",
-          )}
-        </caption>
-        <thead>
-          <tr>
-            <th>{t("Verslun", "Store")}</th>
-            <th>{t("Maí", "May")}</th>
-            <th>{t("Júní", "June")}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {examples.map(([store, a, b]) => (
-            <tr>
-              <th scope="row">{store}</th>
-              <td>{a}</td>
-              <td>{b}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </section>
-    <section class="more">
-      <h2>{t("Í Excel eða beint í Glögg", "In Excel or right in Glögg")}</h2>
-      <div>
-        <p>
-          {t(
-            "Við byrjum á Business Central. Þú velur félögin og hversu oft Glögg sækir gögnin. Greiningin fer fram í Glögg og síðasta skýrsla er áfram aðgengileg meðan sú næsta er í vinnslu.",
-            "We’re starting with Business Central. Choose which companies to connect and how often to refresh. Glögg runs the analysis separately, keeping the last report available while the next one is prepared.",
-          )}
-        </p>
-        <p>
-          {t(
-            "Þú sérð hvenær tölurnar voru uppfærðar og hvenær Glögg sækir stöðuna beint í Business Central. Við stefnum á tengingar við Excel, ChatGPT, Microsoft Copilot og Claude. Sömu aðgangsheimildir gilda alls staðar.",
-            "You’ll see when the figures were refreshed and when an answer comes directly from Business Central. We plan to support Excel, ChatGPT, Microsoft Copilot and Claude alongside the web app, with the same access permissions.",
-          )}
-        </p>
-      </div>
-    </section>
     <section id="signup">
-      <h2>{t("Alltaf ókeypis.", "Free forever.")}</h2>
+      <h2>
+        {t(
+          "Þín gögn. Þitt umhverfi. Þinn hraði.",
+          "Your data. Your environment. Your pace.",
+        )}
+      </h2>
       <p>
         {t(
-          "Grunnútgáfa Glögg verður alltaf ókeypis. Síðar geturðu keypt meira reikniafl eða inneign fyrir gervigreind ef þú þarft á því að halda.",
-          "The core version of Glögg will always be free. Later, you’ll be able to buy extra computing power or AI credits separately if you need them.",
+          "Grunnútgáfan er alltaf ókeypis. Glögg er í þróun og skráning er enn lokuð.",
+          "The core product is free forever. Glögg is in development and public registration is closed.",
         )}
       </p>
-      <strong>
-        {t("Skráning opnar síðar.", "Free sign-up is coming soon.")}
-      </strong>
+      <a href="https://glogg.is/">
+        {t("Finna vinnusvæðið mitt", "Find my workspace")} ↗
+      </a>
     </section>
   </article>
 </Base>
@@ -303,6 +383,7 @@ const examples = [
     letter-spacing: -0.065em;
     line-height: 1.04;
     margin: 1.6rem 0;
+    text-wrap: balance;
   }
   em {
     color: var(--berry);
@@ -444,19 +525,87 @@ const examples = [
   details a {
     color: var(--berry);
   }
-  .story,
+  @media (min-width: 941px) {
+    .glogg-hero {
+      align-items: start;
+    }
+    .glogg-hero > div:first-child {
+      padding-top: 1.5rem;
+    }
+  }
+  #examples {
+    scroll-margin: 2rem;
+    min-width: 0;
+    background: #faf4f6;
+    border-radius: 1.5rem;
+    padding: clamp(0.8rem, 2vw, 1.5rem);
+  }
+  fieldset {
+    margin: 0;
+    border: 0;
+    padding: 0;
+    min-width: 0;
+    font-size: 1rem;
+  }
+  legend {
+    color: #63555e;
+    font-size: 0.87rem;
+    margin-bottom: 0.75rem;
+  }
+  label {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    padding: 0.55rem clamp(0.45rem, 1.2vw, 1rem);
+    border-radius: 2rem;
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+  input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  label:has(:focus-visible) {
+    outline: 2px solid var(--berry);
+    outline-offset: 3px;
+  }
+  label:has(:checked) {
+    color: white;
+    background: var(--berry);
+  }
+  .answer {
+    display: none;
+  }
+  fieldset:has([value="0"]:checked) .answer:first-child,
+  fieldset:has([value="1"]:checked) .answer:nth-child(2),
+  fieldset:has([value="2"]:checked) .answer:nth-child(3) {
+    display: block;
+  }
+  .question {
+    font-weight: 650;
+    font-size: 1.17rem;
+    line-height: 1.3;
+    color: var(--ink);
+    margin: 1.3rem 0 0.8rem;
+  }
+  .question + p {
+    margin: 0;
+  }
+  .note {
+    font-size: 0.88rem;
+    margin-top: 0.7rem;
+  }
   .more {
+    align-items: center;
     border-top: 1px solid #dde4e1;
   }
   table {
     font-variant-numeric: tabular-nums;
-    font-size: 1rem;
-    border-collapse: collapse;
-  }
-  caption {
-    text-align: left;
-    font-weight: 700;
-    margin-bottom: 0.75rem;
   }
   th,
   td {
@@ -472,15 +621,28 @@ const examples = [
     color: #53625e;
     font-size: 0.92rem;
   }
-  tbody tr:nth-child(2) {
-    background: #fff0f6;
-    color: var(--berry);
+  table {
+    width: 100%;
+    margin-top: 1rem;
+    background: white;
+    border-radius: 0.8rem;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    font-size: clamp(0.8rem, 2vw, 1rem);
   }
   tbody tr:last-child > * {
-    font-weight: 700;
+    border: none;
   }
-  .more {
-    align-items: start;
+  .answer:first-child tbody tr:nth-child(3) {
+    color: var(--berry);
+    background: #ffe3ef;
+  }
+  #signup a {
+    display: inline-block;
+    color: var(--berry);
+    font-weight: 650;
+    margin-top: 1rem;
   }
   #signup {
     display: block;
@@ -492,11 +654,6 @@ const examples = [
   #signup p {
     max-width: 58ch;
     margin-inline: auto;
-  }
-  #signup strong {
-    display: block;
-    color: var(--berry);
-    margin-top: 1.25rem;
   }
   @media (max-width: 940px) {
     section {
@@ -518,6 +675,9 @@ const examples = [
     }
     h1 {
       font-size: clamp(1.9rem, 9.6vw, 3rem);
+    }
+    label {
+      font-size: 0.82rem;
     }
     .lane,
     .cloud {

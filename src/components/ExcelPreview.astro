@@ -1,0 +1,312 @@
+---
+interface Props {
+  lang: "is" | "en";
+  weeks: { week: string; sales: number }[];
+}
+const { lang, weeks } = Astro.props;
+const is = lang === "is";
+const t = (a: string, b: string) => (is ? a : b);
+const amount = (v: number) => v.toLocaleString(is ? "is-IS" : "en-US");
+const steps = [
+  [
+    t("Spurðu í ChatGPT", "Ask in ChatGPT"),
+    t(
+      "„Sýndu mér sölu eftir vikum í júní og undirbúðu töflu fyrir Excel.“",
+      "“Show me June sales by week and prepare a table for Excel.”",
+    ),
+  ],
+  [
+    t("Farðu yfir tillöguna í Excel", "Review the proposal in Excel"),
+    t(
+      "Í Glögg-viðbótinni sérðu hvaða tímabil og reitir eru valdir. Þú getur breytt valinu áður en þú setur töfluna inn í vinnubókina.",
+      "The Glögg add-in shows the proposed dates and fields. Adjust them before inserting the table into your workbook.",
+    ),
+  ],
+  [
+    t("Reiknaðu breytinguna", "Calculate the change"),
+    t(
+      "Bættu við dálki í Excel til að bera saman heilar vikur. Þá sérðu að salan jókst um 25% í þriðju vikunni en dróst saman um 10% í þeirri fjórðu.",
+      "Add a formula column in Excel to compare full weeks. Sales rose 25% in the third week, then fell 10% in the fourth.",
+    ),
+  ],
+];
+---
+
+<section class="excel-preview" aria-labelledby="excel-title">
+  <div>
+    <strong class="status">
+      {t("Væntanlegt · Excel-viðbót", "Coming soon · Excel add-in")}
+    </strong>
+    <h2 id="excel-title">{t("Úr ChatGPT í Excel", "From ChatGPT to Excel")}</h2>
+    <ol>
+      {steps.map(([title, body]) => (
+        <li>
+          <h3>{title}</h3>
+          <p>{body}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <figure>
+    <div class="sheet">
+      <div class="bar">{t("Vikusala.xlsx", "Weekly sales.xlsx")}</div>
+      <details>
+        <summary>
+          {t(
+            "Skoða tillöguna í Glögg-viðbótinni",
+            "Review the proposal in the Glögg add-in",
+          )}
+        </summary>
+        <dl>
+          <dt>{t("Tillaga úr", "Proposal from")}</dt>
+          <dd>ChatGPT</dd>
+          <dt>{t("Tímabil", "Period")}</dt>
+          <dd>
+            {t(
+              "1.–28. júní · fjórar heilar vikur",
+              "1–28 June · four full weeks",
+            )}
+          </dd>
+          <dt>{t("Raðir", "Rows")}</dt>
+          <dd>{t("Vika", "Week")}</dd>
+          <dt>{t("Gildi", "Values")}</dt>
+          <dd>{t("Bókuð sala (kr.)", "Posted sales (ISK)")}</dd>
+          <dt>{t("Úttak", "Output")}</dt>
+          <dd>{t("Excel-tafla", "Excel table")}</dd>
+        </dl>
+      </details>
+      <div class="formula">
+        <span>C4</span>
+        <i>fx</i>=(B4-B3)/B3
+      </div>
+      <table
+        aria-label={t("Vikusala í júní í krónum", "June weekly sales in ISK")}
+      >
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col">A</th>
+            <th scope="col">B</th>
+            <th scope="col">C</th>
+          </tr>
+          <tr>
+            <th>1</th>
+            <th scope="col">{t("Júní", "June")}</th>
+            <th scope="col">{t("Sala (kr.)", "Sales (ISK)")}</th>
+            <th scope="col">{t("Breyting", "Change")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {weeks.map(({ week, sales }, i) => {
+            const delta = i
+              ? Math.round(100 * (sales / weeks[i - 1].sales - 1))
+              : null;
+            return (
+              <tr>
+                <th scope="row">{i + 2}</th>
+                <td>{week}</td>
+                <td>{amount(sales)}</td>
+                <td class:list={{ selected: i === 2 }}>
+                  {delta === null ? "—" : (delta > 0 ? "+" : "") + delta + "%"}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      <div class="insight">
+        {t(
+          "Í reit C4 sést breytingin frá vikunni á undan.",
+          "Cell C4 shows the change from the previous week.",
+        )}
+      </div>
+    </div>
+    <figcaption>
+      {t(
+        "Dæmi með tilbúnum tölum. Tengingin milli ChatGPT og Excel er í þróun.",
+        "Illustration with fictional figures. The ChatGPT to Excel handoff is in development.",
+      )}
+    </figcaption>
+  </figure>
+</section>
+<style>
+  .excel-preview {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5%;
+    align-items: center;
+    padding: clamp(3rem, 6vw, 6rem) 0;
+    border-top: 1px solid #dde4e1;
+  }
+  .status {
+    color: var(--berry);
+    font-size: 0.97rem;
+  }
+  h2 {
+    font-size: clamp(2rem, 3vw, 2.75rem);
+    letter-spacing: -0.05em;
+    margin: 0.5rem 0 1.8rem;
+  }
+  ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: step;
+  }
+  li {
+    position: relative;
+    padding-left: 2.8rem;
+    counter-increment: step;
+  }
+  li + li {
+    margin-top: 1.5rem;
+  }
+  li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: -0.12rem;
+    color: var(--berry);
+    background: #fff0f6;
+    border-radius: 50%;
+    width: 2rem;
+    line-height: 2rem;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.97rem;
+  }
+  h3 {
+    font-size: 1.2rem;
+    letter-spacing: -0.025em;
+  }
+  p,
+  figcaption,
+  .insight {
+    font-size: 1rem;
+    color: #455451;
+    margin-top: 0.45rem;
+  }
+  figure {
+    margin: 0;
+    min-width: 0;
+  }
+  .sheet {
+    border-radius: 1rem;
+    overflow: hidden;
+    border: 1px solid #d4e1dd;
+    background: white;
+    box-shadow: 0 12px 30px #163d3310;
+  }
+  .bar {
+    background: #155c45;
+    color: white;
+    font-weight: 600;
+    padding: 0.9rem 1.2rem;
+    font-size: 1rem;
+  }
+  details {
+    font-size: 0.91rem;
+    border-bottom: 1px solid #d4e1dd;
+    background: #faf4f6;
+  }
+  summary {
+    color: var(--berry);
+    font-weight: 650;
+    cursor: pointer;
+    padding: 0.85rem 1rem;
+  }
+  summary:focus-visible {
+    outline-offset: -3px;
+  }
+  dl {
+    margin: 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.4rem 1rem;
+    padding: 0 1rem 1rem;
+  }
+  dt {
+    color: #455451;
+  }
+  dd {
+    margin: 0;
+    font-weight: 600;
+  }
+  .formula {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font: 1rem monospace;
+    padding: 0.65rem 1rem;
+  }
+  .formula span {
+    border: 1px solid #d4e1dd;
+    padding: 0.2rem 0.75rem;
+    border-radius: 0.3rem;
+    font-size: 0.88rem;
+  }
+  .formula i {
+    font: italic 1.1rem Georgia;
+    color: #59645f;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 1rem;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  th,
+  td {
+    padding: 0.65rem 0.7rem;
+    border: 1px solid #dce5df;
+    white-space: nowrap;
+  }
+  thead tr:first-child > *,
+  tr > :first-child {
+    background: #f2f6f4;
+    font-size: 0.85rem;
+    color: #455451;
+    text-align: center;
+    font-weight: 500;
+  }
+  tr > :nth-child(2) {
+    text-align: left;
+  }
+  thead tr:nth-child(2) th:not(:first-child) {
+    background: #e0f1ea;
+  }
+  .selected {
+    color: #155c45;
+    background: #f4fcf8;
+    outline: 2px solid #167551;
+    outline-offset: -2px;
+    font-weight: 700;
+  }
+  .insight {
+    margin: 0;
+    padding: 0.9rem 1rem;
+    font-size: 0.9rem;
+  }
+  figcaption {
+    font-size: 0.88rem;
+    margin-top: 1rem;
+  }
+  @media (max-width: 940px) {
+    .excel-preview {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      max-width: 640px;
+      margin: auto;
+    }
+  }
+  @media (max-width: 520px) {
+    th,
+    td {
+      padding: 0.55rem 0.22rem;
+    }
+    table {
+      font-size: clamp(0.76rem, 3.65vw, 1rem);
+    }
+  }
+</style>
